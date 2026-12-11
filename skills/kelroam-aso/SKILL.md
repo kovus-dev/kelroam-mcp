@@ -69,7 +69,7 @@ Kelroam is a desktop App Store Optimization app for iOS developers. Its MCP serv
 
 ## Built-in task prompts
 
-The server also offers task prompts for everyday jobs (research keywords, draft metadata, localize, check a submission and more), each carrying its own step-by-step guide. In Claude Code they appear as slash commands such as `/mcp__kelroam__draft-metadata`. When one fits the user's request, prefer it and follow its guide.
+The server also offers task prompts for everyday jobs (research keywords, draft metadata, localize, check a submission and more), each carrying its own step-by-step guide. In Claude Code they appear as slash commands ending in the prompt's name, such as `/mcp__kelroam__draft-metadata` when the server was added as `kelroam` (installed through the plugin, the server name carries a plugin prefix). When one fits the user's request, prefer it and follow its guide.
 
 ## Reference
 
