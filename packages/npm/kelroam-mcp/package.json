@@ -1,0 +1,19 @@
+{
+  "name": "kelroam-mcp",
+  "version": "0.0.1",
+  "description": "Placeholder. The Kelroam MCP server ships with the Kelroam desktop app; setup steps are at https://kelroam.com/agents/",
+  "license": "MIT",
+  "author": "Kelroam <support@kelroam.com>",
+  "homepage": "https://kelroam.com/agents/",
+  "repository": "github:kovus-dev/kelroam-mcp",
+  "bugs": "https://github.com/kovus-dev/kelroam-mcp/issues",
+  "keywords": ["kelroam", "mcp", "app-store-optimization", "aso", "app-store-connect"],
+  "bin": {
+    "kelroam-mcp": "bin/kelroam-mcp.js"
+  },
+  "files": [
+    "bin/",
+    "README.md"
+  ],
+  "dependencies": {}
+}
