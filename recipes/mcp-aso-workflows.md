@@ -10,21 +10,21 @@ Kelroam exposes its local workspace over standard input and output (stdio MCP). 
 
 - **Three closed profile grants:** `read` (inspect workspace records), `write` (save local drafts, notes and proposals) and `collect` (fetch public App Store or authorized App Store Connect reads). No agent receives a publish grant.
 - **Dry-run and idempotency first:** collection and mutation tools accept `dry_run: true` and an `idempotency_key` so agents preview request budgets and changes before committing them.
-- **Contract check at the start:** every session starts with `workspace_describe`, which returns the API version and catalogue hash, matching the downloadable [contract bundle](https://kelroam.com/agents/#contract).
+- **Contract check at the start:** every session starts with `workspace_describe`, which returns the API version and catalog hash, matching the downloadable [contract bundle](https://kelroam.com/agents/#contract).
 
 ## Tool groups and context budgets
 
-Loading every tool definition with output schemas into a host that doesn't perform deferred tool search consumes context window before the first question. Kelroam partitions its catalogue into named groups so each host loads what it needs. The groups and their tools are in [docs/tools.md](../docs/tools.md).
+Loading every tool definition with output schemas into a host that doesn't perform deferred tool search consumes context window before the first question. Kelroam partitions its catalog into named groups so each host loads what it needs. The groups and their tools are in [docs/tools.md](../docs/tools.md).
 
-Pass `--tools core --no-output-schemas` to expose the core tools at roughly a fifth of the full catalogue footprint, combine groups like `--tools core,pricing`, or pass `--tools granted` so the server advertises the tools allowed by the profile's grants.
+Pass `--tools core --no-output-schemas` to expose the core tools at roughly a fifth of the full catalog footprint, combine groups like `--tools core,pricing`, or pass `--tools granted` so the server advertises the tools allowed by the profile's grants.
 
 ## Workflow patterns by host
 
-### Claude Code: full catalogue and slash-command prompts
+### Claude Code: full catalog and slash-command prompts
 
-Claude Code defers tool schema loading until needed, so registering the full catalogue keeps startup lean while exposing every group. The built-in task prompts appear as slash commands (for example `/mcp__kelroam__draft-metadata`). Setup: [docs/setup/claude-code.md](../docs/setup/claude-code.md).
+Claude Code defers tool schema loading until needed, so registering the full catalog keeps startup lean while exposing every group. The built-in task prompts appear as slash commands (for example `/mcp__kelroam__draft-metadata`). Setup: [docs/setup/claude-code.md](../docs/setup/claude-code.md).
 
-### Codex: full catalogue with dry-run planning
+### Codex: full catalog with dry-run planning
 
 Codex also loads tools on demand. Pair `codex mcp add` with a dedicated `codex` profile so your audit trail distinguishes Codex's drafts and research runs from other agents. Setup: [docs/setup/codex.md](../docs/setup/codex.md).
 

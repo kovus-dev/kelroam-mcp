@@ -6,7 +6,7 @@ This is the tool list kelroam.com publishes at [kelroam.com/agents/#tools](https
 
 - API version: `1.6`
 - Tools: 152
-- Catalogue SHA-256: `17ce16e2eaec603062b4e024396d22ed9d51399834d4bee20b9ff33f43a7edaa`
+- Catalog SHA-256: `17ce16e2eaec603062b4e024396d22ed9d51399834d4bee20b9ff33f43a7edaa`
 
 The same hash is `catalogue.catalogue_hash` in `workspace_describe` and `catalogue_hash` in `aso tools --json`. If yours differs, your Kelroam is a different version from the one this list was read from: run `aso tools` (or `aso help <tool>`) for the list your installed app serves.
 

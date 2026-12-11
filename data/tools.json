@@ -1,6 +1,6 @@
 {
   "source": "https://kelroam.com/agents/#tools",
-  "note": "The tool list Kelroam's website publishes, read from the desktop app's tool catalogue. Regenerate docs/tools.md with: node scripts/generate-tools-doc.mjs",
+  "note": "The tool list Kelroam's website publishes, read from the desktop app's tool catalog. Regenerate docs/tools.md with: node scripts/generate-tools-doc.mjs",
   "api_version": "1.6",
   "catalogue_hash": "17ce16e2eaec603062b4e024396d22ed9d51399834d4bee20b9ff33f43a7edaa",
   "count": 152,

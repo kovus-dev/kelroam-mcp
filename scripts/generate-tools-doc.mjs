@@ -36,7 +36,7 @@ const lines = [
   '',
   `- API version: \`${data.api_version}\``,
   `- Tools: ${data.count}`,
-  `- Catalogue SHA-256: \`${data.catalogue_hash}\``,
+  `- Catalog SHA-256: \`${data.catalogue_hash}\``,
   '',
   'The same hash is `catalogue.catalogue_hash` in `workspace_describe` and `catalogue_hash` in `aso tools --json`. If yours differs, your Kelroam is a different version from the one this list was read from: run `aso tools` (or `aso help <tool>`) for the list your installed app serves.',
   '',
