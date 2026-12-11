@@ -1,0 +1,11 @@
+{
+  "name": "kelroam-mcp-repo",
+  "private": true,
+  "description": "Repository scripts for kovus-dev/kelroam-mcp. Not published.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test skills/app-store-listing-check/test/check-listing.test.mjs packages/npm/kelroam-mcp/test/launcher.test.mjs",
+    "sync-catalogue": "node scripts/sync-launcher-catalogue.mjs",
+    "docs": "node scripts/generate-tools-doc.mjs"
+  }
+}

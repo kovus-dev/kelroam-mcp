@@ -1,19 +1,33 @@
 {
   "name": "kelroam-mcp",
-  "version": "0.0.1",
-  "description": "Placeholder. The Kelroam MCP server ships with the Kelroam desktop app; setup steps are at https://kelroam.com/agents/",
+  "version": "0.1.0",
+  "description": "Starts the Kelroam MCP server from the Kelroam desktop app installed on this computer. Without the app it only lists Kelroam's tools, and each tool call returns an error saying where to get the app.",
+  "type": "module",
   "license": "MIT",
   "author": "Kelroam <support@kelroam.com>",
-  "homepage": "https://kelroam.com/agents/",
-  "repository": "github:kovus-dev/kelroam-mcp",
+  "homepage": "https://github.com/kovus-dev/kelroam-mcp/tree/main/packages/npm/kelroam-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kovus-dev/kelroam-mcp.git",
+    "directory": "packages/npm/kelroam-mcp"
+  },
   "bugs": "https://github.com/kovus-dev/kelroam-mcp/issues",
-  "keywords": ["kelroam", "mcp", "app-store-optimization", "aso", "app-store-connect"],
+  "keywords": ["kelroam", "mcp", "mcp-server", "model-context-protocol", "app-store-optimization", "aso", "app-store-connect"],
   "bin": {
     "kelroam-mcp": "bin/kelroam-mcp.js"
   },
   "files": [
     "bin/",
-    "README.md"
+    "lib/",
+    "data/tools.json",
+    "README.md",
+    "LICENSE"
   ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/launcher.test.mjs"
+  },
   "dependencies": {}
 }

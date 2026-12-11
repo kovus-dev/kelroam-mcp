@@ -2,7 +2,7 @@
 
 Kelroam is a desktop app for App Store Optimization, for iOS developers, on Windows, macOS and Linux. It includes a local App Store Connect MCP server, so a coding agent such as Claude Code, Codex, Cursor, Claude Desktop or Gemini CLI can research keywords, compare competitors and draft App Store listings inside your Kelroam workspace. Agents never publish. An agent can prepare a plan for an App Store Connect or Apple Ads change, and you review and run it yourself from the Outbox in the desktop app. Apple Ads changes have Outbox plans of their own, with their own review and confirmation.
 
-**What this repository is:** documentation, host configurations, recipes and a Claude Code skill for Kelroam's MCP server, plus an [App Store listing check](#app-store-listing-check-no-kelroam-needed) skill that works without Kelroam. It contains no app source code. The MCP server ships inside the closed-source Kelroam desktop app, so the rest of this repository needs the app installed.
+**What this repository is:** documentation, host configurations, recipes and a Claude Code skill for Kelroam's MCP server, an [open launcher](#open-launcher) that starts the server, a [Claude Code plugin](#claude-code-plugin), plus an [App Store listing check](#app-store-listing-check-no-kelroam-needed) skill that works without Kelroam. It contains no app source code. The MCP server ships inside the closed-source Kelroam desktop app, so the rest of this repository needs the app installed.
 
 **Web-only chat apps can't connect.** The server is a local stdio process that runs on your computer, beside your data. Claude on the web and ChatGPT reach MCP servers on the internet, so they can't reach it. Use a host that runs local MCP servers on the same computer.
 
@@ -10,7 +10,7 @@ Kelroam is a desktop app for App Store Optimization, for iOS developers, on Wind
 
 [skills/app-store-listing-check/](skills/app-store-listing-check/SKILL.md) is an agent skill with a small Node script and no dependencies. It checks an app name, subtitle, keyword field, promotional text, description and What's New against the limits Apple documents, counting characters and UTF-8 bytes. It flags words repeated across the name, subtitle and keywords, singular and plural duplicates, spaces after commas in the keyword field, and unused space. It checks text against documented limits and doesn't look up keyword popularity or ranks.
 
-To install it for Claude Code, copy the folder into your personal skills folder:
+To install it for Claude Code, install the [Claude Code plugin](#claude-code-plugin), or copy the folder into your personal skills folder:
 
 ```sh
 git clone --depth 1 https://github.com/kovus-dev/kelroam-mcp.git
@@ -73,6 +73,34 @@ node skills/app-store-listing-check/scripts/check-listing.mjs --name "Trip Notes
 
 Other hosts and operating systems: see [docs/setup/](docs/setup/).
 
+## Open launcher
+
+[packages/npm/kelroam-mcp/](packages/npm/kelroam-mcp/README.md) is an MIT-licensed launcher with no dependencies (Node 18 or later) that starts Kelroam's MCP server with one command on any operating system:
+
+```sh
+node packages/npm/kelroam-mcp/bin/kelroam-mcp.js --profile <name>
+```
+
+- **With the app installed**, it finds the `aso` launcher in your data folder and runs `aso mcp --profile <name>`, passing your other arguments, stdin, stdout, the exit code and signals straight through. Create the profile first in Settings › Agent access.
+- **Without the app**, it only lists Kelroam's tools, from [data/tools.json](data/tools.json), so MCP directories and hosts can see them. Every tool call returns an error that says Kelroam isn't installed and links to the download and setup pages.
+
+It isn't on npm yet. Once it is, `npx -y kelroam-mcp --profile <name>` will do the same. The [Dockerfile](Dockerfile) runs it in a container for MCP directories; the app isn't in the image, so there it only lists the tools.
+
+## Claude Code plugin
+
+This repository is also a Claude Code plugin marketplace with one plugin, `kelroam`. It installs both skills ([kelroam-aso](skills/kelroam-aso/SKILL.md) and [app-store-listing-check](skills/app-store-listing-check/SKILL.md)) and a `kelroam` MCP server entry that runs the open launcher with the profile `claude-code`. In a Claude Code session:
+
+```
+/plugin marketplace add kovus-dev/kelroam-mcp
+/plugin install kelroam@kelroam
+```
+
+On Claude Code 2.1.275 or later, one line does both: `/plugin install kelroam --marketplace kovus-dev/kelroam-mcp`.
+
+- The MCP entry needs Node 18 or later on your `PATH` and a Kelroam profile named `claude-code`: create it in Kelroam under Settings › Agent access before you start a session. Without the app, the entry only lists the tools.
+- Plugin skills are namespaced, for example `/kelroam:app-store-listing-check`.
+- If you already added Kelroam with `claude mcp add`, you'll have two Kelroam servers. Keep one: remove the other with `claude mcp remove kelroam`, or disable the plugin's server in `/mcp`.
+
 ## Setup by host
 
 | Host | Guide |
@@ -114,7 +142,9 @@ The full list, with each tool's grant: [docs/tools.md](docs/tools.md).
 - [skills/kelroam-aso/](skills/kelroam-aso/SKILL.md): a Claude Code skill for running an ASO pass with the Kelroam tools. Copy the `kelroam-aso` folder into `~/.claude/skills/` or your project's `.claude/skills/`.
 - [skills/app-store-listing-check/](skills/app-store-listing-check/SKILL.md): the listing check above, which works without Kelroam. Its tests run with `node --test skills/app-store-listing-check/test/`.
 - [data/tools.json](data/tools.json) and [scripts/generate-tools-doc.mjs](scripts/generate-tools-doc.mjs): the tool data and the script that writes `docs/tools.md` (`node scripts/generate-tools-doc.mjs`).
-- [packages/](packages/): placeholder `kelroam` and `kelroam-mcp` packages for npm and PyPI. They don't contain the server. Running them prints where to get it and exits.
+- [packages/npm/kelroam-mcp/](packages/npm/kelroam-mcp/README.md): the [open launcher](#open-launcher). Its tests run with `npm test` from the repository root.
+- [packages/](packages/): placeholder `kelroam` packages for npm and PyPI and a `kelroam-mcp` package for PyPI. They don't contain the server. Running them prints where to get it and exits.
+- [.claude-plugin/](.claude-plugin/): the [Claude Code plugin](#claude-code-plugin) and marketplace manifests.
 
 ## Links
 

@@ -1,0 +1,16 @@
+{
+  "name": "kelroam",
+  "description": "Kelroam's Claude Code plugin: App Store Optimization skills and the Kelroam MCP server.",
+  "owner": {
+    "name": "Kelroam",
+    "email": "support@kelroam.com",
+    "url": "https://kelroam.com/"
+  },
+  "plugins": [
+    {
+      "name": "kelroam",
+      "source": "./",
+      "description": "ASO skills for iOS apps, plus the Kelroam MCP server from the installed desktop app (agent profile claude-code)."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+*
+!packages/npm/kelroam-mcp/package.json
+!packages/npm/kelroam-mcp/README.md
+!packages/npm/kelroam-mcp/LICENSE
+!packages/npm/kelroam-mcp/bin/
+!packages/npm/kelroam-mcp/lib/
+!packages/npm/kelroam-mcp/data/

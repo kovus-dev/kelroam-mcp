@@ -1,0 +1,1247 @@
+{
+  "source": "https://kelroam.com/agents/#tools",
+  "note": "The tool list Kelroam's website publishes, read from the desktop app's tool catalog. Regenerate docs/tools.md with: node scripts/generate-tools-doc.mjs",
+  "api_version": "1.6",
+  "catalogue_hash": "17ce16e2eaec603062b4e024396d22ed9d51399834d4bee20b9ff33f43a7edaa",
+  "count": 152,
+  "groups": {
+    "core": [
+      "workspace_describe",
+      "projects_list",
+      "project_get",
+      "project_update",
+      "keywords_list",
+      "keywords_add",
+      "keywords_update",
+      "market_board_query",
+      "competitors_list",
+      "competitor_changes_list",
+      "digest_get",
+      "apps_compare_get",
+      "movements_get",
+      "tracked_positions_query",
+      "competitor_gaps_query",
+      "observations_list",
+      "metrics_list",
+      "evidence_read",
+      "drafts_list",
+      "draft_get",
+      "draft_create",
+      "draft_update",
+      "draft_validate",
+      "changes_list",
+      "jobs_list",
+      "job_get",
+      "job_wait",
+      "research_start",
+      "operation_get",
+      "storefronts_list"
+    ],
+    "research": [
+      "owned_apps_list",
+      "project_create",
+      "projects_create",
+      "project_archive",
+      "competitor_add",
+      "competitor_update",
+      "candidates_extract",
+      "observation_get",
+      "reverse_index_query",
+      "competition_get",
+      "metric_resolution_set",
+      "heuristic_get",
+      "opportunity_report_get",
+      "opportunity_report_save",
+      "targeting_policy_get",
+      "targeting_policy_propose",
+      "targeting_policy_validate",
+      "archive_run",
+      "job_diagnostics",
+      "job_cancel",
+      "job_resume",
+      "operation_revert_preview",
+      "analytics_breakdown_query",
+      "keyword_trends_get",
+      "position_bands_get",
+      "competitor_screenshots_get",
+      "competitor_screenshots_fetch"
+    ],
+    "metadata": [
+      "draft_version",
+      "draft_compare",
+      "release_markers_list",
+      "release_marker_create",
+      "release_marker_update",
+      "live_metadata_import",
+      "submission_check_get",
+      "submission_facts_report",
+      "submission_rejection_record",
+      "submission_rejection_update",
+      "product_page_get",
+      "product_page_save",
+      "product_page_sync",
+      "product_page_apple_get",
+      "in_app_event_get",
+      "in_app_event_save",
+      "in_app_event_sync",
+      "in_app_event_apple_get",
+      "release_readiness_get",
+      "reviews_sync",
+      "reviews_query",
+      "ppo_tests_sync"
+    ],
+    "files": [
+      "import_files_list",
+      "imports_list",
+      "archive_import",
+      "import_preview",
+      "rank_history_import_preview",
+      "import_commit",
+      "export_create",
+      "exports_list",
+      "export_read"
+    ],
+    "workflow": [
+      "workflow_start",
+      "workflow_get",
+      "workflow_message",
+      "workflow_proposals_list",
+      "workflow_apply",
+      "ai_usage_summary",
+      "product_page_translate"
+    ],
+    "publishing": [
+      "publish_plan_create",
+      "publish_plan_get",
+      "publish_binding_get",
+      "publish_copy_plan_create",
+      "publish_copy_plan_get",
+      "publish_copy_plan_text_get",
+      "publish_listing_plan_create",
+      "publish_listing_plan_get",
+      "publish_listing_plan_text_get",
+      "publish_live_promo_plan_create",
+      "publish_live_promo_plan_get",
+      "publish_live_promo_plan_text_get",
+      "publish_screenshot_plan_create",
+      "publish_screenshot_plan_get",
+      "app_store_account_get",
+      "publish_price_plan_create",
+      "publish_price_plan_get",
+      "publish_price_batch_plan_create",
+      "publish_price_batch_plan_get",
+      "publish_product_page_plan_create",
+      "publish_product_page_plan_get",
+      "publish_in_app_event_plan_create",
+      "publish_in_app_event_plan_get",
+      "publish_review_reply_plan_create",
+      "publish_review_reply_plan_get",
+      "publish_cpp_plan_create",
+      "publish_cpp_plan_get"
+    ],
+    "pricing": [
+      "pricing_snapshot_import",
+      "pricing_plan_save",
+      "pricing_get",
+      "pricing_compare",
+      "pricing_export",
+      "pricing_capture_start",
+      "pricing_currency_reference_import",
+      "pricing_suggestions_get",
+      "pricing_ladder_review_get"
+    ],
+    "screenshots": [
+      "screenshot_project_save",
+      "screenshot_project_get",
+      "screenshot_asset_import",
+      "screenshot_export_create",
+      "screenshot_export_get",
+      "screenshot_export_read",
+      "screenshot_asset_update",
+      "screenshot_project_patch",
+      "screenshot_font_import",
+      "screenshot_fonts_list"
+    ],
+    "ads": [
+      "ads_accounts_list",
+      "ads_report_query",
+      "ads_bid_reference",
+      "ads_country_plan",
+      "ads_draft_plan_create",
+      "ads_draft_plan_get",
+      "ads_live_change_plan_create",
+      "ads_archive_sync",
+      "ads_cooccurrence_get",
+      "ads_change_outcomes_get"
+    ],
+    "sync": [
+      "sync_status_get"
+    ]
+  },
+  "tools": [
+    {
+      "name": "workspace_describe",
+      "title": "Describe the workspace",
+      "summary": "Workspace bootstrap: identity, versions, grants, capabilities, limits and guides.",
+      "grant": "any",
+      "group": "core"
+    },
+    {
+      "name": "projects_list",
+      "title": "List projects",
+      "summary": "Projects: find concepts, unreleased and published apps with markets and activity.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "owned_apps_list",
+      "title": "List owned apps",
+      "summary": "Owned apps: stored App Store Connect identities and discovery coverage.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "project_get",
+      "title": "Read a project",
+      "summary": "Project: owned fields, markets, revision and stored baseline references.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "project_create",
+      "title": "Create a project",
+      "summary": "Create project: concept or explicitly linked Apple identity and markets.",
+      "grant": "write",
+      "group": "research"
+    },
+    {
+      "name": "project_update",
+      "title": "Update a project",
+      "summary": "Update project: revision checked owned fields and market changes; preserves children and fetched facts.",
+      "grant": "write",
+      "group": "core"
+    },
+    {
+      "name": "project_archive",
+      "title": "Archive a project",
+      "summary": "Archive or unarchive project while preserving its history and children.",
+      "grant": "write",
+      "group": "research"
+    },
+    {
+      "name": "competitors_list",
+      "title": "List competitors",
+      "summary": "Competitors: saved apps and latest snapshot summaries.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "competitor_add",
+      "title": "Add a competitor",
+      "summary": "Add competitor: Apple identity without fetching, or dated attributed Manual evidence.",
+      "grant": "write",
+      "group": "research"
+    },
+    {
+      "name": "competitor_update",
+      "title": "Update a competitor",
+      "summary": "Update competitor: notes, archive state and dated Manual annotations; fetched snapshots remain immutable.",
+      "grant": "write",
+      "group": "research"
+    },
+    {
+      "name": "keywords_list",
+      "title": "List keywords",
+      "summary": "Keywords: market scoped phrases, relevance authors, decisions, provenance and measured value blocks.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "keywords_add",
+      "title": "Add keywords",
+      "summary": "Add keywords: atomic batch with attributed origins, duplicate handling and explicit localisation links.",
+      "grant": "write",
+      "group": "core"
+    },
+    {
+      "name": "keywords_update",
+      "title": "Update keywords",
+      "summary": "Update keywords: atomic revision checked batch; tags replace the set.",
+      "grant": "write",
+      "group": "core"
+    },
+    {
+      "name": "candidates_extract",
+      "title": "Extract keyword candidates",
+      "summary": "Extract candidate phrases from stored project, competitor, hint and metric evidence; never fetches.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "observations_list",
+      "title": "List search observations",
+      "summary": "Observations: stored search and hints, request depth and project API result position.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "observation_get",
+      "title": "Read a search observation",
+      "summary": "Observation: request conditions and paged source order results with evidence handles.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "reverse_index_query",
+      "title": "Find terms that returned an app",
+      "summary": "Reverse index: collected terms returning an app and bounded coverage; never an exhaustive ranking claim.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "market_board_query",
+      "title": "Read the market board",
+      "summary": "Market board: stored keyword by storefront position or popularity cells, dated support and missingness; never collects.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "competition_get",
+      "title": "Read search competition",
+      "summary": "Competition: top stored search apps, rating dates and exact phrase token matches; no combined score.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "competitor_gaps_query",
+      "title": "Find competitor gaps",
+      "summary": "Competitor gaps: collected terms with competitor in bound and project lower or absent, with measured denominator.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "metrics_list",
+      "title": "List metrics",
+      "summary": "Metrics: explicit keyword or app subject, separate series, dated values and provenance.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "metric_resolution_set",
+      "title": "Choose a shown metric",
+      "summary": "Select or clear a displayed metric observation without altering the source observations.",
+      "grant": "write",
+      "group": "research"
+    },
+    {
+      "name": "evidence_read",
+      "title": "Read evidence text",
+      "summary": "Evidence text: bounded untrusted wrapper, original byte offsets, safe stripping and fresh typed reference resolution.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "drafts_list",
+      "title": "List metadata drafts",
+      "summary": "Drafts: working alternatives and immutable baseline summaries by project and locale.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "draft_get",
+      "title": "Read a metadata draft",
+      "summary": "Draft: bounded core fields, Editorial author, frozen evidence and optional long text handles.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "draft_create",
+      "title": "Create a metadata draft",
+      "summary": "Create a working alternative from an optional baseline or named revision, with optional fields; preserves the preferred marker.",
+      "grant": "write",
+      "group": "core"
+    },
+    {
+      "name": "draft_compare",
+      "title": "Compare two drafts",
+      "summary": "Compare two drafts or revisions of one project field by field: same or changed, lengths, and terms added or removed.",
+      "grant": "read",
+      "group": "metadata"
+    },
+    {
+      "name": "draft_update",
+      "title": "Update a metadata draft",
+      "summary": "Update working draft exact fields and Editorial audit notes.",
+      "grant": "write",
+      "group": "core"
+    },
+    {
+      "name": "draft_validate",
+      "title": "Check a metadata draft",
+      "summary": "Validate draft exact stored or preview text: lengths, Unicode, coverage and Deterministic diagnostics.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "draft_version",
+      "title": "Save a named draft version",
+      "summary": "Freeze named immutable working revision with exact text, shortlist context, rules and typed evidence.",
+      "grant": "write",
+      "group": "metadata"
+    },
+    {
+      "name": "release_markers_list",
+      "title": "List release markers",
+      "summary": "Release markers: source, date precision, evidence and author; detection time is not release time.",
+      "grant": "read",
+      "group": "metadata"
+    },
+    {
+      "name": "release_marker_create",
+      "title": "Add a release marker",
+      "summary": "Create attributed Manual release event with explicit day or instant precision.",
+      "grant": "write",
+      "group": "metadata"
+    },
+    {
+      "name": "release_marker_update",
+      "title": "Update a release marker",
+      "summary": "Update Manual marker facts or local archive state; provider event facts stay immutable.",
+      "grant": "write",
+      "group": "metadata"
+    },
+    {
+      "name": "live_metadata_import",
+      "title": "Import live metadata",
+      "summary": "Import App Store Connect Live or Pending baseline through a durable read only provider job.",
+      "grant": "collect",
+      "group": "metadata"
+    },
+    {
+      "name": "import_files_list",
+      "title": "List files to import",
+      "summary": "Import files: safe inbox or typed archive handles, file identity and bounds; never accepts a path.",
+      "grant": "read",
+      "group": "files"
+    },
+    {
+      "name": "imports_list",
+      "title": "List imports",
+      "summary": "Import history: durable batch receipts, source and diagnostics handles; listing never recreates preview tokens.",
+      "grant": "read",
+      "group": "files"
+    },
+    {
+      "name": "archive_import",
+      "title": "Prepare an archive import",
+      "summary": "Prepare one typed archive unit: validate local hashes and provenance, then obtain preview through its persisted import job.",
+      "grant": "write",
+      "group": "files"
+    },
+    {
+      "name": "import_preview",
+      "title": "Preview an import",
+      "summary": "Preview import: explicit mapping and interpretation, bounded atomic source, diagnostics and 30 minute preview token.",
+      "grant": "write",
+      "group": "files"
+    },
+    {
+      "name": "import_commit",
+      "title": "Commit an import",
+      "summary": "Commit validated import preview atomically; token binds source mapping scope exclusions and revisions.",
+      "grant": "write",
+      "group": "files"
+    },
+    {
+      "name": "export_create",
+      "title": "Create an export",
+      "summary": "Create bounded selection export under managed storage, with validation, separate sidecar handles and the file's absolute path.",
+      "grant": "write",
+      "group": "files"
+    },
+    {
+      "name": "exports_list",
+      "title": "List exports",
+      "summary": "Export history: immutable artifacts and sidecars with current epoch read handles; no automatic regeneration.",
+      "grant": "read",
+      "group": "files"
+    },
+    {
+      "name": "export_read",
+      "title": "Read an export",
+      "summary": "Read export text: bounded untrusted wrapper with original UTF-8 offsets and format character stripping.",
+      "grant": "read",
+      "group": "files"
+    },
+    {
+      "name": "research_start",
+      "title": "Start research",
+      "summary": "Research plan and start: bounded typed searches, lookups, hints, Apple Ads or owned app discovery.",
+      "grant": "collect",
+      "group": "core"
+    },
+    {
+      "name": "archive_run",
+      "title": "Run the data archive",
+      "summary": "Archive preservation: preview and start bounded routine collection or explicit historical ranges.",
+      "grant": "collect",
+      "group": "research"
+    },
+    {
+      "name": "jobs_list",
+      "title": "List jobs",
+      "summary": "Jobs: persisted status, original author, receipts and continuation actions; no provider requests.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "job_get",
+      "title": "Read a job",
+      "summary": "Job status and paged persisted result references or archive scope receipts.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "job_diagnostics",
+      "title": "Read job diagnostics",
+      "summary": "Page exact job-item response links and safe failure status without fetching.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "job_cancel",
+      "title": "Cancel a job",
+      "summary": "Cancel own job future work while preserving committed results; checks original job authority.",
+      "grant": "collect or write",
+      "group": "research"
+    },
+    {
+      "name": "job_resume",
+      "title": "Resume a job",
+      "summary": "Resume own eligible interrupted collection job from persisted unfinished work within its original budget.",
+      "grant": "collect",
+      "group": "research"
+    },
+    {
+      "name": "changes_list",
+      "title": "List changes",
+      "summary": "Changes: actor attributed persisted activity with before and after revisions.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "operation_get",
+      "title": "Read a write receipt",
+      "summary": "Operation receipt: durable outcome and safe bounded affected records with fresh handles.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "workflow_start",
+      "title": "Start an AI workflow",
+      "summary": "Start one bounded editorial AI workflow from immutable saved context.",
+      "grant": "write",
+      "group": "workflow"
+    },
+    {
+      "name": "workflow_get",
+      "title": "Read an AI workflow",
+      "summary": "Read durable workflow sessions, runs, and conversation messages.",
+      "grant": "read",
+      "group": "workflow"
+    },
+    {
+      "name": "workflow_message",
+      "title": "Continue an AI workflow",
+      "summary": "Continue a session with a guarded revision and newly frozen context.",
+      "grant": "write",
+      "group": "workflow"
+    },
+    {
+      "name": "workflow_proposals_list",
+      "title": "List workflow proposals",
+      "summary": "List typed generated proposals and exact review revisions.",
+      "grant": "read",
+      "group": "workflow"
+    },
+    {
+      "name": "workflow_apply",
+      "title": "Apply workflow proposals",
+      "summary": "Preview, atomically apply or reject selected proposals against a guarded batch revision.",
+      "grant": "write",
+      "group": "workflow"
+    },
+    {
+      "name": "storefronts_list",
+      "title": "List storefronts",
+      "summary": "Read declared storefront capabilities, scoped validation receipts and owner enablement.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "heuristic_get",
+      "title": "Describe a heuristic",
+      "summary": "Describe an optional deterministic heuristic against exact retained input IDs.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "publish_plan_create",
+      "title": "Prepare a metadata plan",
+      "summary": "Prepare an immutable, 15-minute App Store Connect editable-metadata plan using GET only.",
+      "grant": "write",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_plan_get",
+      "title": "Read metadata plans",
+      "summary": "Read a bounded publication plan list or immutable review diff, including verified and outcome-unknown journal steps.",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_binding_get",
+      "title": "Read the App Store binding",
+      "summary": "Read the explicit App Store Connect binding and local readiness for one project.",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_copy_plan_create",
+      "title": "Prepare a copy plan",
+      "summary": "Prepare an immutable full-copy plan using GET only, for existing paired locales in an existing Prepare for Submission iOS version.",
+      "grant": "write",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_copy_plan_get",
+      "title": "Read copy plans",
+      "summary": "Read retained full-copy plans or a bounded change manifest without contacting Apple.",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_copy_plan_text_get",
+      "title": "Read copy plan text",
+      "summary": "Read one exact UTF-8 chunk of a captured full-copy plan field.",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_listing_plan_create",
+      "title": "Prepare a listing plan",
+      "summary": "Prepare a frozen complete-listing plan or write candidate using GET only.",
+      "grant": "write",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_listing_plan_get",
+      "title": "Read listing plans",
+      "summary": "Read retained complete-listing history or a bounded change manifest.",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_listing_plan_text_get",
+      "title": "Read listing plan text",
+      "summary": "Read exact stored UTF-8 before/after listing text, including URL values.",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "targeting_policy_get",
+      "title": "Read the targeting policy",
+      "summary": "Read the active project targeting policy, an immutable proposed/historical revision, or bounded revision history.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "targeting_policy_propose",
+      "title": "Propose a targeting policy",
+      "summary": "Save an immutable project policy proposal based on the current active revision.",
+      "grant": "write",
+      "group": "research"
+    },
+    {
+      "name": "targeting_policy_validate",
+      "title": "Check text against policy",
+      "summary": "Evaluate text against the active policy or a specified proposed/historical revision without modifying working text.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "pricing_snapshot_import",
+      "title": "Import a pricing snapshot",
+      "summary": "Import supplied, dated ASC price-point, equalisation and schedule evidence for one explicit account, app and typed product.",
+      "grant": "write",
+      "group": "pricing"
+    },
+    {
+      "name": "pricing_plan_save",
+      "title": "Save a price plan",
+      "summary": "Save an immutable local price-plan revision from one stored snapshot (supplied or captured).",
+      "grant": "write",
+      "group": "pricing"
+    },
+    {
+      "name": "pricing_get",
+      "title": "Read pricing",
+      "summary": "Read local pricing snapshots, territories, points, directional equalisation links, schedules, plan heads or immutable revisions/rows, and stored App Store Connect pricing captures and currency references.",
+      "grant": "read",
+      "group": "pricing"
+    },
+    {
+      "name": "pricing_compare",
+      "title": "Compare price plans",
+      "summary": "Compare two immutable pricing revisions for the same account, app and typed product.",
+      "grant": "read",
+      "group": "pricing"
+    },
+    {
+      "name": "pricing_export",
+      "title": "Export a price plan",
+      "summary": "Read a deterministic JSON or formula-safe CSV export of one immutable pricing revision.",
+      "grant": "read",
+      "group": "pricing"
+    },
+    {
+      "name": "screenshot_project_save",
+      "title": "Save screenshot design",
+      "summary": "Create or update an app-scoped local screenshot design and an immutable revision.",
+      "grant": "write",
+      "group": "screenshots"
+    },
+    {
+      "name": "screenshot_project_get",
+      "title": "Read screenshot designs",
+      "summary": "Read local screenshot projects, managed capture descriptors, immutable revision history, or an exact design JSON chunk.",
+      "grant": "read",
+      "group": "screenshots"
+    },
+    {
+      "name": "screenshot_asset_import",
+      "title": "Import a screenshot",
+      "summary": "Import a selected PNG capture through a current import_files_list file handle.",
+      "grant": "write",
+      "group": "screenshots"
+    },
+    {
+      "name": "screenshot_export_create",
+      "title": "Export screenshots",
+      "summary": "Queue a local PNG export from an exact saved design revision and current project head.",
+      "grant": "write",
+      "group": "screenshots"
+    },
+    {
+      "name": "screenshot_export_get",
+      "title": "Read screenshot exports",
+      "summary": "Read local screenshot export history or a bounded page of a completed export output manifest.",
+      "grant": "read",
+      "group": "screenshots"
+    },
+    {
+      "name": "screenshot_export_read",
+      "title": "Read an export manifest",
+      "summary": "Read an exact UTF-8 chunk of the complete frozen screenshot export manifest.",
+      "grant": "read",
+      "group": "screenshots"
+    },
+    {
+      "name": "opportunity_report_get",
+      "title": "Read an idea comparison",
+      "summary": "Read idea-comparison evidence coverage, compact evidence records, ready collection operations, saved reports, revisions, options, payload sections, citations, gaps and issues for a pre-release project, or render a pending compare_opportunities proposal.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "opportunity_report_save",
+      "title": "Save an idea comparison",
+      "summary": "Save a typed idea-comparison report for a pre-release project from saved evidence, as a new report or a new revision, or archive/restore one.",
+      "grant": "write",
+      "group": "research"
+    },
+    {
+      "name": "publish_live_promo_plan_create",
+      "title": "Prepare a promo text plan",
+      "summary": "Prepare a frozen plan to update promotional text on the current live iOS App Store version, using GET only.",
+      "grant": "write",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_live_promo_plan_get",
+      "title": "Read promo text plans",
+      "summary": "Read retained live promotional text plans, or one plan's change manifest.",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_live_promo_plan_text_get",
+      "title": "Read promo plan text",
+      "summary": "Read exact stored UTF-8 before/after promotional text for one live plan change.",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "pricing_capture_start",
+      "title": "Read prices from Apple",
+      "summary": "Start a durable, GET-only App Store Connect pricing read for this project's bound app.",
+      "grant": "collect",
+      "group": "pricing"
+    },
+    {
+      "name": "pricing_currency_reference_import",
+      "title": "Import currency decimals",
+      "summary": "Save a dated, attributed table of currency decimal places (ISO 4217 minor units) for this project, copied from a named source.",
+      "grant": "write",
+      "group": "pricing"
+    },
+    {
+      "name": "submission_check_get",
+      "title": "Read the submission check",
+      "summary": "Read the submission check for a project: the facts a coding agent last reported from the app’s code, findings from comparing them with each other and with the listing text, a checklist of what only a person can confirm, and the App Review rejections recorded for the app.",
+      "grant": "read",
+      "group": "metadata"
+    },
+    {
+      "name": "submission_facts_report",
+      "title": "Report app code facts",
+      "summary": "Report facts about an app’s code for the submission check, read from the repository you are working in.",
+      "grant": "write",
+      "group": "metadata"
+    },
+    {
+      "name": "submission_rejection_record",
+      "title": "Record a rejection",
+      "summary": "Record an App Review rejection for a project, so the submission check can name the guidelines it cited.",
+      "grant": "write",
+      "group": "metadata"
+    },
+    {
+      "name": "submission_rejection_update",
+      "title": "Update a rejection",
+      "summary": "Change the status of a recorded App Review rejection: resolved once its cause is fixed, dismissed if it was recorded by mistake, or open again.",
+      "grant": "write",
+      "group": "metadata"
+    },
+    {
+      "name": "competitor_changes_list",
+      "title": "List competitor changes",
+      "summary": "Competitor change feed: what saved competitors changed on their App Store listings, newest first, from stored snapshots, for a project or one competitor, optionally one storefront and since a date.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "analytics_breakdown_query",
+      "title": "Read analytics breakdown",
+      "summary": "Analytics breakdown: App Store impressions and page views (product, in-app event and other pages) by page, territory, source or campaign, summed from the archived App Store Discovery and Engagement Detailed report over up to 366 days, for one project's linked app or one app ID.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "digest_get",
+      "title": "Read the weekly digest",
+      "summary": "Weekly digest of saved records for one week, Monday to Sunday in the data folder's time zone; nothing is collected or stored.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "tracked_positions_query",
+      "title": "Read tracked positions",
+      "summary": "Tracked keyword positions: every stored search of a project's tracked keywords in one storefront over a window, read in a few pages, with the project app's position in each.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "ai_usage_summary",
+      "title": "Summarise AI usage",
+      "summary": "AI usage summary: calls, repair attempts, retried runs, failures, pauses and tokens per AI, model and task, counted from the AI calls and workflow runs this data folder already records.",
+      "grant": "read",
+      "group": "workflow"
+    },
+    {
+      "name": "publish_screenshot_plan_create",
+      "title": "Prepare a screenshot upload",
+      "summary": "Prepare a frozen plan to upload a completed screenshot export to App Store Connect for an existing iOS version in Prepare for Submission, using GET only.",
+      "grant": "write",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_screenshot_plan_get",
+      "title": "Read screenshot uploads",
+      "summary": "Read retained screenshot upload plans, or one plan's sets.",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "app_store_account_get",
+      "title": "Read the App Store account",
+      "summary": "The App Store Connect account a project uses, by the name the owner gave it, and whether it is connected.",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "pricing_suggestions_get",
+      "title": "Read price suggestions",
+      "summary": "Read purchasing-power price suggestions for one saved pricing plan revision: for each non-base territory, the price that buys what the base price buys in the base country, by the World Bank's PPP conversion factors shipped with the app, snapped to a price point the plan's snapshot holds for that territory.",
+      "grant": "read",
+      "group": "pricing"
+    },
+    {
+      "name": "publish_price_plan_create",
+      "title": "Prepare a price upload",
+      "summary": "Prepare a frozen plan to upload the prices of one saved pricing plan revision to App Store Connect, using GET only.",
+      "grant": "write",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_price_plan_get",
+      "title": "Read price uploads",
+      "summary": "Read retained price upload plans, or one plan's territories.",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "movements_get",
+      "title": "Read rank movements",
+      "summary": "Rank and rating movements for one project: what moved at its latest readings.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "keyword_trends_get",
+      "title": "Read keyword trends",
+      "summary": "Daily API result positions for a page of a project's keywords in one storefront: one entry per day for the last 30 days (days, 7 to 90), for a trend line per keyword.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "position_bands_get",
+      "title": "Read position bands",
+      "summary": "A storefront's tracked keywords by API result position band, week by week: positions 1 to 10, 11 to 30, 31 to 100 and not in the results returned, for the last 8 weeks (weeks, up to 12), oldest first, the week in progress last and marked incomplete.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "product_page_get",
+      "title": "Read product pages",
+      "summary": "Read a project's custom product page plan: the pages planned for App Store Connect, each with a reference name, theme or audience, keywords and promotional text per language, a screenshot design and export, a deep link and notes, and a check of the plan.",
+      "grant": "read",
+      "group": "metadata"
+    },
+    {
+      "name": "product_page_apple_get",
+      "title": "Read Apple product pages",
+      "summary": "Read the custom product pages last read from App Store Connect by product_page_sync, for one project: each page's name, link, visibility and version state as Apple returned them, what Apple lets an owner change in that state, the version in progress and the approved version with their deep link, languages, promotional text and assigned search keyword IDs, the planner page it matches by reference name, what differs from the plan, and archived App Store analytics whose page title equals its name byte for byte.",
+      "grant": "read",
+      "group": "metadata"
+    },
+    {
+      "name": "product_page_sync",
+      "title": "Fetch Apple product pages",
+      "summary": "Read the linked app's custom product pages from App Store Connect through a durable job, using GET requests only: each page's ID, name, link and visibility, its versions with their state and deep link, and, for the version in progress and the approved version, each language's promotional text and assigned search keyword IDs.",
+      "grant": "collect",
+      "group": "metadata"
+    },
+    {
+      "name": "product_page_save",
+      "title": "Save a product page",
+      "summary": "Create, edit, archive or restore one custom product page in a project's plan.",
+      "grant": "write",
+      "group": "metadata"
+    },
+    {
+      "name": "in_app_event_get",
+      "title": "Read in-app events",
+      "summary": "Read a project's in-app event plan: the events planned for App Store Connect, each with a reference name, a badge, start and end times, an optional promotion start (when the card first shows), the owner's planned state (draft, submitted, approved or published, set by hand), an event purpose, priority, whether an In-App Purchase is required, a primary language, a deep link, notes, and an event name, short description and long description per language, with a check of the plan.",
+      "grant": "read",
+      "group": "metadata"
+    },
+    {
+      "name": "in_app_event_apple_get",
+      "title": "Read Apple in-app events",
+      "summary": "Read the in-app events last read from App Store Connect by in_app_event_sync, for one project: each event's reference name, state, badge, deep link, priority, purpose, primary language, whether an In-App Purchase is required, its territory schedules (when it shows, starts and ends) and each language's event name, short description and long description, all as Apple returned them; the planned event it is linked to, or the one suggested by reference name; and, for a linked pair, what differs field by field and language by language.",
+      "grant": "read",
+      "group": "metadata"
+    },
+    {
+      "name": "in_app_event_sync",
+      "title": "Fetch Apple in-app events",
+      "summary": "Read the linked app's in-app events from App Store Connect through a durable job, using GET requests only: each event's ID, reference name, state, badge, deep link, purchase requirement, primary language, priority, purpose and territory schedules, and each language's event name, short description and long description.",
+      "grant": "collect",
+      "group": "metadata"
+    },
+    {
+      "name": "in_app_event_save",
+      "title": "Save an in-app event",
+      "summary": "Create, edit, archive or restore one in-app event in a project's plan.",
+      "grant": "write",
+      "group": "metadata"
+    },
+    {
+      "name": "screenshot_asset_update",
+      "title": "Set a capture's language",
+      "summary": "Correct the language one imported screenshot capture shows: set it, or clear it with null when it isn't known.",
+      "grant": "write",
+      "group": "screenshots"
+    },
+    {
+      "name": "competitor_screenshots_get",
+      "title": "Read competitor screenshots",
+      "summary": "Read the App Store screenshots that saved competitors (and the project's own app) show in one storefront: one set per app and device family (iphone, ipad), with the source, storefront, fetch and check times, whether it is stale, and each image's order, pixel size, plain-file path and source URL.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "competitor_screenshots_fetch",
+      "title": "Fetch competitor screenshots",
+      "summary": "Fetch the App Store screenshots of saved competitors (or the project app) in one storefront.",
+      "grant": "collect",
+      "group": "research"
+    },
+    {
+      "name": "publish_product_page_plan_create",
+      "title": "Prepare a product page upload",
+      "summary": "Prepare a frozen plan to upload one planner page's draft to App Store Connect as a custom product page: create the page, or change its version in progress, or make a new version of an approved page and change that.",
+      "grant": "write",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_product_page_plan_get",
+      "title": "Read product page uploads",
+      "summary": "Read retained custom product page upload plans for a project (optionally one planner page), or one plan's versions and before and after rows.",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "apps_compare_get",
+      "title": "Compare apps",
+      "summary": "Every app's recent figures side by side, one row per unarchived project, by name: impressions and product page views (App Store Discovery and Engagement Standard), first-time downloads (App Downloads Standard), matched-day ratios (unclamped downloads_per_impression event ratio and Product-page product_page_download_ratio, neither Apple's Conversion Rate), tracked keywords in the top 3 and top 10 of the default storefront, the latest average rating there, and the items waiting on the owner.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "product_page_translate",
+      "title": "Translate a product page",
+      "summary": "Translate one planned custom product page's promotional text from one of its languages into its other languages, with an AI provider, through a workflow run (kind product_page_promo_translation) in stages of up to ten languages.",
+      "grant": "write",
+      "group": "workflow"
+    },
+    {
+      "name": "pricing_ladder_review_get",
+      "title": "Review the price ladder",
+      "summary": "Compare one app's products against each other, territory by territory: its auto-renewable subscriptions in one subscription group and its non-consumable (lifetime) in-app purchases.",
+      "grant": "read",
+      "group": "pricing"
+    },
+    {
+      "name": "rank_history_import_preview",
+      "title": "Preview a rank history import",
+      "summary": "Preview rank history from another tracker for keywords the project already tracks: one row per phrase, storefront, day and rank, with the same file handles, interpretation, diagnostics and 30 minute preview token as import_preview; commit with import_commit.",
+      "grant": "write",
+      "group": "files"
+    },
+    {
+      "name": "release_readiness_get",
+      "title": "Read release readiness",
+      "summary": "The release check board for one app: what is still missing before submitting a release in every listing language.",
+      "grant": "read",
+      "group": "metadata"
+    },
+    {
+      "name": "job_wait",
+      "title": "Wait for jobs",
+      "summary": "Wait for jobs instead of polling job_get: give up to 20 job IDs from a job-starting call or jobs_list, and the call returns as soon as one of them changes state, or when wait_seconds (at most 18) pass.",
+      "grant": "read",
+      "group": "core"
+    },
+    {
+      "name": "screenshot_project_patch",
+      "title": "Edit a screenshot design",
+      "summary": "Change a saved screenshot design with up to 20 ordered ops instead of sending the whole design to screenshot_project_save: set a heading, move, duplicate, remove, or hide/show a slide in export, copy a set to another language or size, rename the design, or restore an earlier revision.",
+      "grant": "write",
+      "group": "screenshots"
+    },
+    {
+      "name": "operation_revert_preview",
+      "title": "Prepare an undo",
+      "summary": "Prepare the exact call that undoes an earlier write, from its receipt (the receipt_id, or the operation and idempotency_key, that operation_get takes).",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "projects_create",
+      "title": "Create several projects",
+      "summary": "Create 1 to 20 projects in one call, each with the fields and rules of project_create: a concept needs purpose and no Apple ID; a linked app needs apple_id and state unreleased or published.",
+      "grant": "write",
+      "group": "research"
+    },
+    {
+      "name": "reviews_sync",
+      "title": "Fetch customer reviews",
+      "summary": "Read the linked app's customer reviews and Apple's written review summaries from App Store Connect through a durable job, using GET requests only: each review's rating, title, body, date, territory and developer response (its text, state and date), and Apple's iOS summaries with their language and territory.",
+      "grant": "collect",
+      "group": "metadata"
+    },
+    {
+      "name": "reviews_query",
+      "title": "Read customer reviews",
+      "summary": "Read the customer reviews Kelroam holds for a project's linked app, read from App Store Connect by reviews_sync: each review's star rating, title, body, date, territory, developer response and whether Apple still serves it, newest first, filtered by rating, territory, date window, text or whether it has a response, with exact counts of what is held and Apple's own written summaries.",
+      "grant": "read",
+      "group": "metadata"
+    },
+    {
+      "name": "ppo_tests_sync",
+      "title": "Fetch Apple PPO tests",
+      "summary": "Read the linked app's Product Page Optimisation (PPO) tests from App Store Connect through a durable job, using GET requests only (GET /v1/apps/{id}/appStoreVersionExperimentsV2): each experiment's ID, name, platform, traffic proportion, state, review requirement, start date and end date.",
+      "grant": "collect",
+      "group": "metadata"
+    },
+    {
+      "name": "screenshot_font_import",
+      "title": "Import a heading font",
+      "summary": "Import a custom heading font (TTF, OTF, WOFF or WOFF2, up to 10 MiB) into the workspace from a current import_files_list file handle.",
+      "grant": "write",
+      "group": "screenshots"
+    },
+    {
+      "name": "screenshot_fonts_list",
+      "title": "List heading fonts",
+      "summary": "List workspace-scoped custom heading fonts imported for screenshots, paged and bounded within the channel output cap.",
+      "grant": "read",
+      "group": "screenshots"
+    },
+    {
+      "name": "publish_in_app_event_plan_create",
+      "title": "Prepare an in-app event upload",
+      "summary": "Prepare a frozen plan to upload one planned in-app event to App Store Connect: create an unlinked event (with no suggested or ambiguous match) and its languages, or update an explicitly linked event in an editable state (DRAFT or REJECTED).",
+      "grant": "write",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_in_app_event_plan_get",
+      "title": "Read in-app event uploads",
+      "summary": "Read retained in-app event upload plans for a project (optionally one planned event), or one plan's before and after rows.",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_review_reply_plan_create",
+      "title": "Prepare a review reply",
+      "summary": "Prepare a frozen plan to post, replace or remove a public developer reply on one archived App Store customer review.",
+      "grant": "write",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_review_reply_plan_get",
+      "title": "Read review reply plans",
+      "summary": "Read retained customer review reply plans for a project (view plans, optionally filtered to one review_id), one plan's bounded summary and before/after descriptors (view plan), or exact UTF-8 text chunks for review_body, before_response or after_response (view text).",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_cpp_plan_create",
+      "title": "Prepare a CPP lifecycle plan",
+      "summary": "Prepare a frozen Unified Outbox plan for the full ASC 4.5.1 Custom Product Pages lifecycle: update name/visible/deepLink/copy, duplicate from customProductPageTemplate, delete a CPP, link/unlink appKeywords with inline Apple Ads popularity, upload/replace/remove App Asset Library media (no-MD5 commit, 200-request cap), or submit/withdraw for App Review.",
+      "grant": "write",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_cpp_plan_get",
+      "title": "Read CPP lifecycle plans",
+      "summary": "Read queued or completed ASC 4.5.1 Custom Product Page lifecycle plans, including impact preview (rank-at-risk, CPP/Ads warnings), prepared revert preview, inline Apple Ads keyword popularity, and before/after rows.",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_price_batch_plan_create",
+      "title": "Prepare a multi-product price batch",
+      "summary": "Prepare a frozen multi-product price upload batch (`price-batch-plan/1`) from 2 to 10 saved single-product pricing plan revisions belonging to one project and App Store Connect account, using GET only.",
+      "grant": "write",
+      "group": "publishing"
+    },
+    {
+      "name": "publish_price_batch_plan_get",
+      "title": "Read multi-product price batches",
+      "summary": "Read retained multi-product price batch plans, or one batch plan's ordered SKUs, intermediate-state simulation, combined final ladder review, paginated territory changes and per-SKU attempt receipts.",
+      "grant": "read",
+      "group": "publishing"
+    },
+    {
+      "name": "ads_accounts_list",
+      "title": "List Apple Ads accounts",
+      "summary": "List registered Apple Ads accounts from local control storage: adAccountId, display name, currency, role class, probe status and capabilities.",
+      "grant": "read",
+      "group": "ads"
+    },
+    {
+      "name": "ads_report_query",
+      "title": "Read Apple Ads report",
+      "summary": "Run a read-only single-request Apple Ads Platform API v1 report (campaigns, adgroups, keywords or searchterms) over 7, 30, 90 or 365 days in the account currency.",
+      "grant": "read",
+      "group": "ads"
+    },
+    {
+      "name": "ads_bid_reference",
+      "title": "Compare Apple Ads bids",
+      "summary": "Compare live Apple Ads keyword bids against Apple insights.bidRecommendation (low, suggested, high) and a dated, cited public CPT benchmark reference.",
+      "grant": "read",
+      "group": "ads"
+    },
+    {
+      "name": "ads_country_plan",
+      "title": "Plan Apple Ads countries",
+      "summary": "Rank candidate App Storefronts for Apple Ads by combining live app eligibility (eligibilities/apps/query), workspace stored App Store analytics, and stored official Apple Ads Popularity snapshots, citing every signal source.",
+      "grant": "read",
+      "group": "ads"
+    },
+    {
+      "name": "ads_draft_plan_create",
+      "title": "Prepare paused Apple Ads draft",
+      "summary": "Prepare and validate a local paused Apple Ads draft plan (ads-draft-plan/1) with PAUSED campaign, PAUSED ad group (Search Match OFF by default), bounded EXACT/BROAD keyword batch, and optional Custom Product Page ad variation.",
+      "grant": "write",
+      "group": "ads"
+    },
+    {
+      "name": "ads_draft_plan_get",
+      "title": "Read Apple Ads write plans",
+      "summary": "Read locally prepared Apple Ads draft and live-change plans (view plans) or one plan with its attempt journal and partial-draft recovery state (view plan).",
+      "grant": "read",
+      "group": "ads"
+    },
+    {
+      "name": "ads_live_change_plan_create",
+      "title": "Prepare live Apple Ads change",
+      "summary": "Prepare a local live Apple Ads campaign status/budget change plan (ads-live-change-plan/1) with account allocation impact checks, honest spend-average disclosure, and a prepared revert payload.",
+      "grant": "write",
+      "group": "ads"
+    },
+    {
+      "name": "ads_archive_sync",
+      "title": "Sync Apple Ads archive",
+      "summary": "Sync daily Apple Ads campaign and keyword reports (granularity: DAILY, max 90 days) into local workspace storage, normalising spend to integer minor units and tracking fetched_at, restated_count and the 14-day attribution restatement window.",
+      "grant": "collect",
+      "group": "ads"
+    },
+    {
+      "name": "ads_cooccurrence_get",
+      "title": "Read organic vs paid matrix",
+      "summary": "Read the Organic-vs-Paid Co-Occurrence Matrix from local workspace storage for one project and storefront over 7, 14, 30 or 90 days, joining archived daily Apple Ads keywords with organic search ranks and storefront App Store analytics.",
+      "grant": "read",
+      "group": "ads"
+    },
+    {
+      "name": "ads_change_outcomes_get",
+      "title": "Read change outcomes",
+      "summary": "Read automatic before/after change outcomes from local workspace storage for a project release markers and executed Outbox publish plans over symmetric 7, 14 or 28 day windows across organic ranks, App Store analytics and archived Apple Ads.",
+      "grant": "read",
+      "group": "ads"
+    },
+    {
+      "name": "sync_status_get",
+      "title": "Read remote sync status",
+      "summary": "Remote sync status: whether opt-in TLS 1.3 MCP forwarding is listening, wire version, pinned host SHA-256 fingerprint, idle-stop lease expiry and paired device count.",
+      "grant": "read",
+      "group": "sync"
+    }
+  ]
+}

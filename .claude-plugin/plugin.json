@@ -1,0 +1,21 @@
+{
+  "name": "kelroam",
+  "displayName": "Kelroam",
+  "version": "0.1.0",
+  "description": "App Store Optimization skills for iOS apps: an ASO pass with the Kelroam desktop app's MCP tools, and an App Store listing check that works without the app. Also starts the Kelroam MCP server from the installed app with the agent profile claude-code.",
+  "author": {
+    "name": "Kelroam",
+    "email": "support@kelroam.com",
+    "url": "https://kelroam.com/"
+  },
+  "homepage": "https://kelroam.com/agents/",
+  "repository": "https://github.com/kovus-dev/kelroam-mcp",
+  "license": "MIT",
+  "keywords": ["kelroam", "aso", "app-store-optimization", "app-store", "app-store-connect", "ios", "mcp"],
+  "mcpServers": {
+    "kelroam": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/packages/npm/kelroam-mcp/bin/kelroam-mcp.js", "--profile", "claude-code"]
+    }
+  }
+}
