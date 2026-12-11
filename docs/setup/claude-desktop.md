@@ -68,7 +68,7 @@ Source: [kelroam.com/agents/#claude-desktop](https://kelroam.com/agents/#claude-
 }
 ```
 
-4. Quit Claude Desktop completely and open it again. The server's tools appear in the chat's tool menu.
+4. Quit Claude Desktop completely and open it again. In the message box, open the "Add files, connectors, and more" menu, then Connectors, to see `kelroam` and its tools.
 
 In Kelroam, Connect › Connect Claude Desktop adds the same entry for you, after showing it.
 

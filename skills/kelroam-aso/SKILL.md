@@ -1,6 +1,6 @@
 ---
 name: kelroam-aso
-description: Run an App Store Optimization pass for an iOS app through the Kelroam desktop app's local MCP server (the `kelroam` server): read the workspace, research keywords, compare competitors, draft and validate metadata, and prepare plans for the owner. Use when the user asks for ASO, App Store keywords, listing or metadata drafts, competitor checks or a submission check and the `kelroam` MCP tools are connected. Agents never publish; every App Store Connect or Apple Ads change goes through the owner's Outbox in the desktop app.
+description: Run an App Store Optimization pass for an iOS app through the Kelroam desktop app's local MCP server (the `kelroam` server): read the workspace, research keywords, compare competitors, draft and validate metadata, and prepare plans for the owner. Use when the user asks for ASO, App Store keywords, listing or metadata drafts, competitor checks or a submission check and the `kelroam` MCP tools are connected. Agents never publish; the owner reviews and runs every App Store Connect or Apple Ads plan from the Outbox in the desktop app.
 ---
 
 # Kelroam ASO pass
@@ -9,7 +9,7 @@ Kelroam is a desktop App Store Optimization app for iOS developers. Its MCP serv
 
 ## Rules that always apply
 
-- **You never publish.** No agent profile has a publish grant. Publishing tools (`publish_*_plan_create`) prepare frozen plans; the owner reviews and runs them from the Outbox in the Kelroam desktop app. Every App Store Connect or Apple Ads change goes through that Outbox. Tell the user a plan is waiting for their review; never say a change is live.
+- **You never publish.** No agent profile has a publish grant. Publishing tools (`publish_*_plan_create`) and the Apple Ads plan tools (`ads_draft_plan_create`, `ads_live_change_plan_create`) prepare plans; no tool runs one. The owner reviews and runs them from the Outbox in the Kelroam desktop app, and Apple Ads plans have their own Outbox review and confirmation. Tell the user a plan is waiting for their review; never say a change is live.
 - **Stay within your grants.** `workspace_describe` returns your profile's grants (`read`, `write`, `collect`). A call without the grant is refused with `forbidden` and `details.granted`. If you need a grant you don't have, say which and stop; the owner changes it in Settings › Agent access.
 - **Dry run first.** Collection and write tools accept `dry_run: true` and an `idempotency_key`. A dry run checks the call and returns what it would do; it writes and fetches nothing and uses up no key. If the plan fits, send the same input without `dry_run` and with the same key. Sending a key again with the same input replays the first result (`receipt.replayed`); the same key with different input is refused with `idempotency_conflict`.
 - **Keys:** build them as `<task>-<date>-<n>`, for example `aso-pass-2026-12-06-1`, so a repeat on the same day replays instead of writing twice.

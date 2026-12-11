@@ -1,6 +1,6 @@
 # Kelroam MCP
 
-Kelroam is a desktop app for App Store Optimization, for iOS developers, on Windows, macOS and Linux. It includes a local App Store Connect MCP server, so a coding agent such as Claude Code, Codex, Cursor, Claude Desktop or Gemini CLI can research keywords, compare competitors and draft App Store listings inside your Kelroam workspace. Agents never publish: every App Store Connect or Apple Ads change goes through the Outbox in the desktop app, where you review it and run it yourself.
+Kelroam is a desktop app for App Store Optimization, for iOS developers, on Windows, macOS and Linux. It includes a local App Store Connect MCP server, so a coding agent such as Claude Code, Codex, Cursor, Claude Desktop or Gemini CLI can research keywords, compare competitors and draft App Store listings inside your Kelroam workspace. Agents never publish. An agent can prepare a plan for an App Store Connect or Apple Ads change, and you review and run it yourself from the Outbox in the desktop app. Apple Ads changes have Outbox plans of their own, with their own review and confirmation.
 
 **What this repository is:** documentation, host configurations, recipes and a Claude Code skill for Kelroam's MCP server. It contains no app source code. The MCP server ships inside the closed-source Kelroam desktop app, so you need the app installed to use anything here.
 
@@ -8,7 +8,7 @@ Kelroam is a desktop app for App Store Optimization, for iOS developers, on Wind
 
 ## What the MCP server does
 
-- **150+ tools** in named groups, with **a 30-tool core** for everyday research, drafts and reads. See the [tool reference](docs/tools.md).
+- **Tools in named groups**, with a `core` group for everyday research, drafts and reads. The [tool reference](docs/tools.md) lists every tool with its group and grant, and counts them per group. It is generated from [data/tools.json](data/tools.json), which is read from [kelroam.com/agents/#tools](https://kelroam.com/agents/#tools) and names the tool contract API version it covers.
 - **Research:** tracked keywords, search observations, competitors and their listing changes, rank and rating movements, weekly digests and App Store analytics from your saved records.
 - **Drafts:** metadata drafts, validation against Apple's limits, exports, screenshot designs, pricing plans, custom product page and in-app event plans.
 - **Collection jobs:** bounded App Store searches and App Store Connect reads as durable jobs, which an agent can plan with a dry run before starting.
@@ -20,7 +20,7 @@ Kelroam is a desktop app for App Store Optimization, for iOS developers, on Wind
 - Each agent connects with a **profile** you create in Kelroam under Settings › Agent access.
 - A profile has up to three grants: `read` (inspect workspace records), `write` (save local drafts, notes and proposals) and `collect` (fetch public App Store data or authorized App Store Connect reads). **No agent receives a publish grant.**
 - Writes and collection calls accept `dry_run: true` and an `idempotency_key`, so an agent previews a change or a request budget before committing it, and a repeated call replays the first result instead of writing twice.
-- Every App Store Connect or Apple Ads change is prepared as a plan and runs only after the owner reviews it in the desktop app's Outbox.
+- An agent with the `write` grant can prepare App Store Connect plans (`publish_*_plan_create`) and Apple Ads plans (`ads_draft_plan_create` for paused drafts, `ads_live_change_plan_create` for status and budget changes). No tool runs a plan. The owner reviews it in the desktop app's Outbox and confirms it in a system dialog; Apple Ads plans have their own Outbox review and confirmation.
 - The host config holds no token: the launcher reads the profile's credential on your computer, and credentials stay on your computer.
 
 ## Requirements

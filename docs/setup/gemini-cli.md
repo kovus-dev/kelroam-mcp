@@ -3,7 +3,7 @@
 Source: [kelroam.com/agents/#gemini-cli](https://kelroam.com/agents/#gemini-cli).
 
 1. Create a profile in Kelroam under Settings › Agent access, for example `gemini-cli`, and press Connect.
-2. Under Connect automatically, choose Connect Gemini CLI. Kelroam shows the entry it would add to `~/.gemini/settings.json` (under `GEMINI_CLI_HOME` when that is set) before writing anything. To add it yourself instead, put the server inside that file's `mcpServers`:
+2. Under Connect automatically, choose Connect Gemini CLI. Kelroam shows the entry it would add to `~/.gemini/settings.json` (`$GEMINI_CLI_HOME/.gemini/settings.json` when `GEMINI_CLI_HOME` is set) before writing anything. To add it yourself instead, put the server inside that file's `mcpServers`:
 
 ### Linux
 
@@ -69,7 +69,7 @@ Source: [kelroam.com/agents/#gemini-cli](https://kelroam.com/agents/#gemini-cli)
 
 3. Start a new Gemini CLI session and ask it to call `workspace_describe`.
 
-kelroam.com notes that Gemini CLI itself requires a Gemini Code Assist Standard/Enterprise license or a paid Gemini API or Vertex key. Check Google's current terms for Gemini CLI.
+Gemini CLI itself needs a Gemini Code Assist Standard or Enterprise license, or a paid Gemini API or Vertex AI key. Google moved free individual access and Google AI Pro and Ultra plans from Gemini CLI to Antigravity CLI on June 18, 2026, as the [Gemini CLI README](https://github.com/google-gemini/gemini-cli) states. Check Google's current terms before you set it up.
 
 This entry lists the core tools without output schemas (`--tools core --no-output-schemas`), because this host puts every listed tool's definition into the model's context. To add a group, put it after `core`, for example `"core,pricing"`. For every tool, remove `"--tools", "core"`. Grants and results don't change.
 

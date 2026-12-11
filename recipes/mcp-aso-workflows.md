@@ -107,8 +107,8 @@ From a terminal the same arguments go in a file: `aso call keywords_list --input
 
 ## Task prompts
 
-Once connected, the server offers 11 task prompts, one for each everyday job (research keywords, draft metadata, localize, check a submission and more). Each takes the app (by project name or numeric Apple ID) and at most one more value, and carries the step-by-step guide for that job, so the agent follows the same evidence, dry-run and attribution rules as the desktop app. In Claude Code they appear as slash commands. In any other host, ask for the task in plain words and name the app; the agent can read the same guides from the server.
+Once connected, the server offers a task prompt for each everyday job (research keywords, draft metadata, localize, check a submission and more). Each takes the app (by project name or numeric Apple ID) and at most one more value, and carries the step-by-step guide for that job, so the agent follows the same evidence, dry-run and attribution rules as the desktop app. In Claude Code they appear as slash commands. In any other host, ask for the task in plain words and name the app; the agent can read the same guides from the server.
 
-The full list of prompts, with their arguments, is on [kelroam.com/agents/#prompts](https://kelroam.com/agents/#prompts).
+The full list of prompts, with their arguments and how many there are, is on [kelroam.com/agents/#prompts](https://kelroam.com/agents/#prompts).
 
 An agent works within the grants its profile has. Publishing stays with you.
