@@ -1,0 +1,101 @@
+# Kelroam MCP
+
+Kelroam is a desktop app for App Store Optimization, for iOS developers, on Windows, macOS and Linux. It includes a local App Store Connect MCP server, so a coding agent such as Claude Code, Codex, Cursor, Claude Desktop or Gemini CLI can research keywords, compare competitors and draft App Store listings inside your Kelroam workspace. Agents never publish: every App Store Connect or Apple Ads change goes through the Outbox in the desktop app, where you review it and run it yourself.
+
+**What this repository is:** documentation, host configurations, recipes and a Claude Code skill for Kelroam's MCP server. It contains no app source code. The MCP server ships inside the closed-source Kelroam desktop app, so you need the app installed to use anything here.
+
+**Web-only chat apps can't connect.** The server is a local stdio process that runs on your computer, beside your data. Claude on the web and ChatGPT reach MCP servers on the internet, so they can't reach it. Use a host that runs local MCP servers on the same computer.
+
+## What the MCP server does
+
+- **150+ tools** in named groups, with **a 30-tool core** for everyday research, drafts and reads. See the [tool reference](docs/tools.md).
+- **Research:** tracked keywords, search observations, competitors and their listing changes, rank and rating movements, weekly digests and App Store analytics from your saved records.
+- **Drafts:** metadata drafts, validation against Apple's limits, exports, screenshot designs, pricing plans, custom product page and in-app event plans.
+- **Collection jobs:** bounded App Store searches and App Store Connect reads as durable jobs, which an agent can plan with a dry run before starting.
+- **Publishing plans:** frozen plans for the owner to review and run from the desktop app's Outbox. An agent prepares; you publish.
+- **Task prompts:** built-in prompts for everyday jobs (research keywords, draft metadata, localize, check a submission and more). In Claude Code they appear as slash commands.
+
+## Safety model
+
+- Each agent connects with a **profile** you create in Kelroam under Settings › Agent access.
+- A profile has up to three grants: `read` (inspect workspace records), `write` (save local drafts, notes and proposals) and `collect` (fetch public App Store data or authorized App Store Connect reads). **No agent receives a publish grant.**
+- Writes and collection calls accept `dry_run: true` and an `idempotency_key`, so an agent previews a change or a request budget before committing it, and a repeated call replays the first result instead of writing twice.
+- Every App Store Connect or Apple Ads change is prepared as a plan and runs only after the owner reviews it in the desktop app's Outbox.
+- The host config holds no token: the launcher reads the profile's credential on your computer, and credentials stay on your computer.
+
+## Requirements
+
+- The Kelroam desktop app, installed from [kelroam.com/download/](https://kelroam.com/download/):
+  - Windows: 64-bit Windows 10 or later on an x64 processor. The Windows installer is unsigned, so your browser and Windows each warn you before it runs; the download page explains what you'll see and lists each file's SHA-256 to check.
+  - macOS: macOS 12 (Monterey) or later, on Apple Silicon or Intel.
+  - Linux: 64-bit x64, as a Debian package (Debian, Ubuntu) or an AppImage, with a Secret Service keyring (GNOME Keyring, KDE Wallet or KeePassXC). Neither file is signed in a way your system checks, so check the SHA-256 on the download page before the first install.
+- A Kelroam license or trial. Kelroam is paid software: US$19 a month or US$99 a year ([pricing](https://kelroam.com/pricing/)). The 14-day free trial needs no card; start it in the app under Settings › Licence.
+- An MCP host that runs local (stdio) servers on the same computer.
+
+## Quick start
+
+1. Install Kelroam and start the trial in Settings › Licence.
+2. In Kelroam, open Settings › Agent access and create a profile for your agent, for example `claude-code`.
+3. Press **Connect** beside the profile and copy the command or config it shows. For Claude Code on macOS it looks like this:
+
+   ```sh
+   claude mcp add --scope user --transport stdio kelroam -- "$HOME/Library/Application Support/Kelroam/Data/bin/aso" mcp --profile claude-code
+   ```
+
+4. Start a new agent session and ask it to call `workspace_describe`. It should answer with your workspace and the profile you chose.
+
+Other hosts and operating systems: see [docs/setup/](docs/setup/).
+
+## Setup by host
+
+| Host | Guide |
+| --- | --- |
+| Claude Code | [docs/setup/claude-code.md](docs/setup/claude-code.md) |
+| Codex | [docs/setup/codex.md](docs/setup/codex.md) |
+| Cursor | [docs/setup/cursor.md](docs/setup/cursor.md) |
+| Claude Desktop | [docs/setup/claude-desktop.md](docs/setup/claude-desktop.md) |
+| Gemini CLI | [docs/setup/gemini-cli.md](docs/setup/gemini-cli.md) |
+| OpenCode | [docs/setup/opencode.md](docs/setup/opencode.md) |
+| Windsurf | [docs/setup/windsurf.md](docs/setup/windsurf.md) |
+| Any other stdio MCP host | [docs/setup/other-hosts.md](docs/setup/other-hosts.md) |
+| Claude on the web, ChatGPT, agents without MCP, troubleshooting | [docs/setup/not-supported.md](docs/setup/not-supported.md) |
+
+Each guide has commands or JSON for Windows, macOS and Linux, taken from [kelroam.com/agents/](https://kelroam.com/agents/).
+
+## Tool groups
+
+Hosts that put every tool's definition into the model's context (Cursor, Claude Desktop, Gemini CLI and many others) get the core group without output schemas by default: `--tools core --no-output-schemas`. Add groups with `--tools core,pricing`, list every tool with `--tools all`, or list the tools a profile's grants allow with `--tools granted`. Claude Code and Codex load tools when they need them, so their entries list every tool.
+
+| Group | What it covers |
+| --- | --- |
+| `core` | Everyday research, drafts and reads |
+| `research` | Projects, competitors, targeting and analytics |
+| `metadata` | Versions, release markers and the submission check |
+| `files` | Imports and exports |
+| `workflow` | In-app AI runs and their proposals |
+| `publishing` | Plans for the owner to review and run |
+| `pricing` | Price snapshots, plans and reads |
+| `screenshots` | Designs and PNG exports |
+| `ads` | Apple Ads campaign reports, eligibility, bid references and paused drafts |
+| `sync` | Opt-in TLS 1.3 remote forwarding diagnostics |
+
+The full list, with each tool's grant: [docs/tools.md](docs/tools.md).
+
+## Also in this repository
+
+- [recipes/](recipes/): the scripts and workflows Kelroam publishes, in PowerShell and Node, plus the five-call session loop.
+- [skills/kelroam-aso/](skills/kelroam-aso/SKILL.md): a Claude Code skill for running an ASO pass with the Kelroam tools. Copy the `kelroam-aso` folder into `~/.claude/skills/` or your project's `.claude/skills/`.
+- [data/tools.json](data/tools.json) and [scripts/generate-tools-doc.mjs](scripts/generate-tools-doc.mjs): the tool data and the script that writes `docs/tools.md` (`node scripts/generate-tools-doc.mjs`).
+- [packages/](packages/): placeholder `kelroam` and `kelroam-mcp` packages for npm and PyPI. They don't contain the server. Running them prints where to get it and exits.
+
+## Links
+
+- Agent guide: [kelroam.com/agents/](https://kelroam.com/agents/)
+- Compatibility (what can change between updates): [kelroam.com/agents/compatibility/](https://kelroam.com/agents/compatibility/)
+- Scripts: [kelroam.com/agents/scripts/](https://kelroam.com/agents/scripts/)
+- MCP ASO workflows guide: [kelroam.com/guides/mcp-aso-workflows/](https://kelroam.com/guides/mcp-aso-workflows/)
+- Download: [kelroam.com/download/](https://kelroam.com/download/)
+- Pricing: [kelroam.com/pricing/](https://kelroam.com/pricing/)
+- Support: support@kelroam.com
+
+Kelroam is made by [Kovus](https://kovus.dev/). The documentation in this repository is MIT licensed ([LICENSE](LICENSE)); the Kelroam app is not ([NOTICE.md](NOTICE.md)).
