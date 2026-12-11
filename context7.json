@@ -1,0 +1,7 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Kelroam MCP",
+  "description": "Setup guides, tool reference and recipes for the local MCP server in the Kelroam desktop app (iOS App Store Optimization).",
+  "folders": ["docs", "recipes"],
+  "excludeFolders": ["packages", "data", "scripts"]
+}
