@@ -1,0 +1,8 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.kelroam/kelroam",
+  "title": "Kelroam",
+  "description": "Local MCP server in the Kelroam desktop app for iOS App Store Optimization. Owner confirms changes.",
+  "version": "1.3.0",
+  "websiteUrl": "https://kelroam.com/agents/"
+}
