@@ -21,7 +21,7 @@ For example, in Claude Code:
 claude mcp add --scope user --transport stdio kelroam -- node /path/to/kelroam-mcp/packages/npm/kelroam-mcp/bin/kelroam-mcp.js --profile claude-code
 ```
 
-This package isn't on npm yet. Once it is, `npx -y kelroam-mcp --profile <name>` will do the same.
+This package isn't published to npm. Run it from a copy of the repository as shown above, and don't install a `kelroam-mcp` package from npm: it isn't ours.
 
 Options such as `--tools core,pricing`, `--no-output-schemas` and `--root <data folder>` go to `aso mcp` unchanged. Without the app, `--tools` limits the tool list the same way.
 
