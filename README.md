@@ -141,7 +141,7 @@ The full list, with each tool's grant: [docs/tools.md](docs/tools.md).
 - [recipes/](recipes/): the scripts and workflows Kelroam publishes, in PowerShell and Node, plus the five-call session loop.
 - [skills/kelroam-aso/](skills/kelroam-aso/SKILL.md): a Claude Code skill for running an ASO pass with the Kelroam tools. Copy the `kelroam-aso` folder into `~/.claude/skills/` or your project's `.claude/skills/`.
 - [skills/app-store-listing-check/](skills/app-store-listing-check/SKILL.md): the listing check above, which works without Kelroam. Its tests run with `node --test skills/app-store-listing-check/test/`.
-- [data/tools.json](data/tools.json) and [scripts/generate-tools-doc.mjs](scripts/generate-tools-doc.mjs): the tool data and the script that writes `docs/tools.md` (`node scripts/generate-tools-doc.mjs`).
+- [data/tools.json](data/tools.json) and [scripts/generate-tools-doc.mjs](scripts/generate-tools-doc.mjs): the tool data and the script that writes `docs/tools.md` (`node scripts/generate-tools-doc.mjs`). After a Kelroam release that changes the tools, `node scripts/update-tools.mjs <tools.generated.json>` rewrites the data, the launcher's copy and the reference together.
 - [packages/npm/kelroam-mcp/](packages/npm/kelroam-mcp/README.md): the [open launcher](#open-launcher). Its tests run with `npm test` from the repository root.
 - [packages/](packages/): placeholder `kelroam` packages for npm and PyPI and a `kelroam-mcp` package for PyPI. They don't contain the server. Running them prints where to get it and exits.
 - [.claude-plugin/](.claude-plugin/): the [Claude Code plugin](#claude-code-plugin) and marketplace manifests.

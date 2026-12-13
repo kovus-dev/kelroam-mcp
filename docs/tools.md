@@ -5,8 +5,8 @@
 This is the tool list kelroam.com publishes at [kelroam.com/agents/#tools](https://kelroam.com/agents/#tools), for tool contract **API 1.6**.
 
 - API version: `1.6`
-- Tools: 152
-- Catalog SHA-256: `17ce16e2eaec603062b4e024396d22ed9d51399834d4bee20b9ff33f43a7edaa`
+- Tools: 174
+- Catalog SHA-256: `dd5967b0048011f1b7fc8a427fb805d12b8eaee784cded55ab7bffadd77a94ba`
 
 The same hash is `catalogue.catalogue_hash` in `workspace_describe` and `catalogue_hash` in `aso tools --json`. If yours differs, your Kelroam is a different version from the one this list was read from: run `aso tools` (or `aso help <tool>`) for the list your installed app serves.
 
@@ -19,7 +19,7 @@ Group names are the values `--tools` takes, for example `--tools core,pricing`. 
 | Group | Tools | What it covers |
 | --- | ---: | --- |
 | [`core`](#core) | 30 | Core: everyday research, drafts and reads |
-| [`research`](#research) | 27 | Research: projects, competitors, targeting and analytics |
+| [`research`](#research) | 49 | Research: projects, competitors, targeting and analytics |
 | [`metadata`](#metadata) | 22 | Metadata: versions, release markers and the submission check |
 | [`files`](#files) | 9 | Files: imports and exports |
 | [`workflow`](#workflow) | 7 | Workflows: in-app AI runs and their proposals |
@@ -41,7 +41,7 @@ Core: everyday research, drafts and reads. 30 tools.
 | `project_update` | Update a project | Update project: revision checked owned fields and market changes; preserves children and fetched facts. | write |
 | `competitors_list` | List competitors | Competitors: saved apps and latest snapshot summaries. | read |
 | `keywords_list` | List keywords | Keywords: market scoped phrases, relevance authors, decisions, provenance and measured value blocks. | read |
-| `keywords_add` | Add keywords | Add keywords: atomic batch with attributed origins, duplicate handling and explicit localisation links. | write |
+| `keywords_add` | Add keywords | Add keywords: atomic batch with attributed origins, duplicate handling and explicit localization links. | write |
 | `keywords_update` | Update keywords | Update keywords: atomic revision checked batch; tags replace the set. | write |
 | `observations_list` | List search observations | Observations: stored search and hints, request depth and project API result position. | read |
 | `market_board_query` | Read the market board | Market board: stored keyword by storefront position or popularity cells, dated support and missingness; never collects. | read |
@@ -49,10 +49,10 @@ Core: everyday research, drafts and reads. 30 tools.
 | `metrics_list` | List metrics | Metrics: explicit keyword or app subject, separate series, dated values and provenance. | read |
 | `evidence_read` | Read evidence text | Evidence text: bounded untrusted wrapper, original byte offsets, safe stripping and fresh typed reference resolution. | read |
 | `drafts_list` | List metadata drafts | Drafts: working alternatives and immutable baseline summaries by project and locale. | read |
-| `draft_get` | Read a metadata draft | Draft: bounded core fields, Editorial author, frozen evidence and optional long text handles. | read |
+| `draft_get` | Read a metadata draft | Draft: bounded core fields, editorial author, frozen evidence and optional long text handles. | read |
 | `draft_create` | Create a metadata draft | Create a working alternative from an optional baseline or named revision, with optional fields; preserves the preferred marker. | write |
-| `draft_update` | Update a metadata draft | Update working draft exact fields and Editorial audit notes. | write |
-| `draft_validate` | Check a metadata draft | Validate draft exact stored or preview text: lengths, Unicode, coverage and Deterministic diagnostics. | read |
+| `draft_update` | Update a metadata draft | Update working draft exact fields and editorial audit notes. | write |
+| `draft_validate` | Check a metadata draft | Validate draft exact stored or preview text: lengths, Unicode, coverage and deterministic diagnostics. | read |
 | `research_start` | Start research | Research plan and start: bounded typed searches, lookups, hints, Apple Ads or owned app discovery. | collect |
 | `jobs_list` | List jobs | Jobs: persisted status, original author, receipts and continuation actions; no provider requests. | read |
 | `job_get` | Read a job | Job status and paged persisted result references or archive scope receipts. | read |
@@ -68,15 +68,15 @@ Core: everyday research, drafts and reads. 30 tools.
 
 ## research
 
-Research: projects, competitors, targeting and analytics. 27 tools.
+Research: projects, competitors, targeting and analytics. 49 tools.
 
 | Tool | Title | What it does | Grant |
 | --- | --- | --- | --- |
 | `owned_apps_list` | List owned apps | Owned apps: stored App Store Connect identities and discovery coverage. | read |
 | `project_create` | Create a project | Create project: concept or explicitly linked Apple identity and markets. | write |
 | `project_archive` | Archive a project | Archive or unarchive project while preserving its history and children. | write |
-| `competitor_add` | Add a competitor | Add competitor: Apple identity without fetching, or dated attributed Manual evidence. | write |
-| `competitor_update` | Update a competitor | Update competitor: notes, archive state and dated Manual annotations; fetched snapshots remain immutable. | write |
+| `competitor_add` | Add a competitor | Add competitor: Apple identity without fetching, or dated attributed manual evidence. | write |
+| `competitor_update` | Update a competitor | Update competitor: notes, archive state and dated manual annotations; fetched snapshots remain immutable. | write |
 | `candidates_extract` | Extract keyword candidates | Extract candidate phrases from stored project, competitor, hint and metric evidence; never fetches. | read |
 | `observation_get` | Read a search observation | Observation: request conditions and paged source order results with evidence handles. | read |
 | `reverse_index_query` | Find terms that returned an app | Reverse index: collected terms returning an app and bounded coverage; never an exhaustive ranking claim. | read |
@@ -95,10 +95,32 @@ Research: projects, competitors, targeting and analytics. 27 tools.
 | `analytics_breakdown_query` | Read analytics breakdown | Analytics breakdown: App Store impressions and page views (product, in-app event and other pages) by page, territory, source or campaign, summed from the archived App Store Discovery and Engagement Detailed report over up to 366 days, for one project's linked app or one app ID. | read |
 | `keyword_trends_get` | Read keyword trends | Daily API result positions for a page of a project's keywords in one storefront: one entry per day for the last 30 days (days, 7 to 90), for a trend line per keyword. | read |
 | `position_bands_get` | Read position bands | A storefront's tracked keywords by API result position band, week by week: positions 1 to 10, 11 to 30, 31 to 100 and not in the results returned, for the last 8 weeks (weeks, up to 12), oldest first, the week in progress last and marked incomplete. | read |
-| `competitor_screenshots_get` | Read competitor screenshots | Read the App Store screenshots that saved competitors (and the project's own app) show in one storefront: one set per app and device family (iphone, ipad), with the source, storefront, fetch and check times, whether it is stale, and each image's order, pixel size, plain-file path and source URL. | read |
+| `competitor_screenshots_get` | Read competitor screenshots | Read saved App Store screenshots of competitors or the project app in one storefront. | read |
 | `competitor_screenshots_fetch` | Fetch competitor screenshots | Fetch the App Store screenshots of saved competitors (or the project app) in one storefront. | collect |
 | `operation_revert_preview` | Prepare an undo | Prepare the exact call that undoes an earlier write, from its receipt (the receipt_id, or the operation and idempotency_key, that operation_get takes). | read |
 | `projects_create` | Create several projects | Create 1 to 20 projects in one call, each with the fields and rules of project_create: a concept needs purpose and no Apple ID; a linked app needs apple_id and state unreleased or published. | write |
+| `opportunities_get` | Find keyword opportunities | Find actionable opportunities across the project’s markets from saved iPhone searches in the last 30 days. | read |
+| `weekly_report_get` | Read a weekly app report | Review one linked app for a completed Monday–Sunday week in the workspace time zone. | read |
+| `experiments_list` | List app experiments | List local experiments for this linked app. | read |
+| `experiment_get` | Review an experiment | Read a local experiment with daily values for matching windows before and after a change, excluding the change day. | read |
+| `experiment_create` | Record an app experiment | Record a local listing experiment for a linked app. | write |
+| `experiment_update` | Update an app experiment | Edit, start, review, archive or restore a local experiment. | write |
+| `keyword_alternatives_get` | Find less competitive keywords | Compare related phrases or exact local variants in one storefront and language. | read |
+| `market_opportunities_get` | Compare keywords across countries | Compare the same search across active storefronts with the same keyword language. | read |
+| `product_items_list` | List product research | List local product ideas, checks and release tasks for an app or concept, newest update first. | read |
+| `product_item_get` | Read a product research item | Read a product item and its unverified evidence. | read |
+| `product_item_create` | Save a product research item | Record a project-local idea, research question or release task, optionally with a version, due date and dated evidence. | write |
+| `product_item_update` | Update a product research item | Change, archive or restore a local product item using its current revision. | write |
+| `rising_apps_get` | Find rising apps | Compare stored Apple iTunes RSS positions in one active storefront and category. | read |
+| `research_sources_list` | Choose research sources | Find sources for product research by topic and access type, with prerequisites, cost limits, evidence to collect and alternatives. | read |
+| `website_checks_list` | Review website links | Read the latest dated website report for a linked app. | read |
+| `website_checks_save` | Save website checks | Save one dated local report of published links. | write |
+| `competitor_offers_list` | Review competitor offers | Read local competitor profiles and offer history, newest first. | read |
+| `competitor_offers_save` | Save competitor evidence | Append 1–25 dated observations for an app or its peers. | write |
+| `portfolio_intelligence_get` | Review portfolio intelligence | Review active projects in name order or select one project. | read |
+| `investigations_list` | List saved investigations | List tracked research questions and revisions for active projects, most recent first. | read |
+| `investigation_get` | Investigate an evidence gap | Inspect evidence gaps and a scoped research plan. | read |
+| `investigation_save` | Save an investigation | Track the current evidence baseline, append reviewed observations or archive a local investigation. | write |
 
 ## metadata
 
@@ -109,8 +131,8 @@ Metadata: versions, release markers and the submission check. 22 tools.
 | `draft_compare` | Compare two drafts | Compare two drafts or revisions of one project field by field: same or changed, lengths, and terms added or removed. | read |
 | `draft_version` | Save a named draft version | Freeze named immutable working revision with exact text, shortlist context, rules and typed evidence. | write |
 | `release_markers_list` | List release markers | Release markers: source, date precision, evidence and author; detection time is not release time. | read |
-| `release_marker_create` | Add a release marker | Create attributed Manual release event with explicit day or instant precision. | write |
-| `release_marker_update` | Update a release marker | Update Manual marker facts or local archive state; provider event facts stay immutable. | write |
+| `release_marker_create` | Add a release marker | Create attributed manual release event with explicit day or instant precision. | write |
+| `release_marker_update` | Update a release marker | Update manual marker facts or local archive state; provider event facts stay immutable. | write |
 | `live_metadata_import` | Import live metadata | Import App Store Connect Live or Pending baseline through a durable read only provider job. | collect |
 | `submission_check_get` | Read the submission check | Read the submission check for a project: the facts a coding agent last reported from the app’s code, findings from comparing them with each other and with the listing text, a checklist of what only a person can confirm, and the App Review rejections recorded for the app. | read |
 | `submission_facts_report` | Report app code facts | Report facts about an app’s code for the submission check, read from the repository you are working in. | write |
@@ -127,7 +149,7 @@ Metadata: versions, release markers and the submission check. 22 tools.
 | `release_readiness_get` | Read release readiness | The release check board for one app: what is still missing before submitting a release in every listing language. | read |
 | `reviews_sync` | Fetch customer reviews | Read the linked app's customer reviews and Apple's written review summaries from App Store Connect through a durable job, using GET requests only: each review's rating, title, body, date, territory and developer response (its text, state and date), and Apple's iOS summaries with their language and territory. | collect |
 | `reviews_query` | Read customer reviews | Read the customer reviews Kelroam holds for a project's linked app, read from App Store Connect by reviews_sync: each review's star rating, title, body, date, territory, developer response and whether Apple still serves it, newest first, filtered by rating, territory, date window, text or whether it has a response, with exact counts of what is held and Apple's own written summaries. | read |
-| `ppo_tests_sync` | Fetch Apple PPO tests | Read the linked app's Product Page Optimisation (PPO) tests from App Store Connect through a durable job, using GET requests only (GET /v1/apps/{id}/appStoreVersionExperimentsV2): each experiment's ID, name, platform, traffic proportion, state, review requirement, start date and end date. | collect |
+| `ppo_tests_sync` | Fetch Apple PPO tests | Read the linked app's Product Page Optimization (PPO) tests from App Store Connect through a durable job, using GET requests only (GET /v1/apps/{id}/appStoreVersionExperimentsV2): each experiment's ID, name, platform, traffic proportion, state, review requirement, start date and end date. | collect |
 
 ## files
 
@@ -156,7 +178,7 @@ Workflows: in-app AI runs and their proposals. 7 tools.
 | `workflow_message` | Continue an AI workflow | Continue a session with a guarded revision and newly frozen context. | write |
 | `workflow_proposals_list` | List workflow proposals | List typed generated proposals and exact review revisions. | read |
 | `workflow_apply` | Apply workflow proposals | Preview, atomically apply or reject selected proposals against a guarded batch revision. | write |
-| `ai_usage_summary` | Summarise AI usage | AI usage summary: calls, repair attempts, retried runs, failures, pauses and tokens per AI, model and task, counted from the AI calls and workflow runs this data folder already records. | read |
+| `ai_usage_summary` | Summarize AI usage | AI usage summary: calls, repair attempts, retried runs, failures, pauses and tokens per AI, model and task, counted from the AI calls and workflow runs this data folder already records. | read |
 | `product_page_translate` | Translate a product page | Translate one planned custom product page's promotional text from one of its languages into its other languages, with an AI provider, through a workflow run (kind product_page_promo_translation) in stages of up to ten languages. | write |
 
 ## publishing
@@ -188,7 +210,7 @@ Publishing: plans for the owner to review and run. 27 tools.
 | `publish_in_app_event_plan_get` | Read in-app event uploads | Read retained in-app event upload plans for a project (optionally one planned event), or one plan's before and after rows. | read |
 | `publish_review_reply_plan_create` | Prepare a review reply | Prepare a frozen plan to post, replace or remove a public developer reply on one archived App Store customer review. | write |
 | `publish_review_reply_plan_get` | Read review reply plans | Read retained customer review reply plans for a project (view plans, optionally filtered to one review_id), one plan's bounded summary and before/after descriptors (view plan), or exact UTF-8 text chunks for review_body, before_response or after_response (view text). | read |
-| `publish_cpp_plan_create` | Prepare a CPP lifecycle plan | Prepare a frozen Unified Outbox plan for the full ASC 4.5.1 Custom Product Pages lifecycle: update name/visible/deepLink/copy, duplicate from customProductPageTemplate, delete a CPP, link/unlink appKeywords with inline Apple Ads popularity, upload/replace/remove App Asset Library media (no-MD5 commit, 200-request cap), or submit/withdraw for App Review. | write |
+| `publish_cpp_plan_create` | Prepare a CPP lifecycle plan | Prepare a frozen Unified Outbox plan for the full ASC 4.5.1 Custom Product Pages lifecycle: update name/visible/deepLink/copy, duplicate from customProductPageTemplate, delete a CPP, link/unlink appKeywords with inline Apple Ads popularity, upload/replace/remove App Asset Library media (committed without an MD5 checksum, 200-request cap), or submit/withdraw for App Review. | write |
 | `publish_cpp_plan_get` | Read CPP lifecycle plans | Read queued or completed ASC 4.5.1 Custom Product Page lifecycle plans, including impact preview (rank-at-risk, CPP/Ads warnings), prepared revert preview, inline Apple Ads keyword popularity, and before/after rows. | read |
 | `publish_price_batch_plan_create` | Prepare a multi-product price batch | Prepare a frozen multi-product price upload batch (`price-batch-plan/1`) from 2 to 10 saved single-product pricing plan revisions belonging to one project and App Store Connect account, using GET only. | write |
 | `publish_price_batch_plan_get` | Read multi-product price batches | Read retained multi-product price batch plans, or one batch plan's ordered SKUs, intermediate-state simulation, combined final ladder review, paginated territory changes and per-SKU attempt receipts. | read |
@@ -199,9 +221,9 @@ Pricing: price snapshots, plans and reads. 9 tools.
 
 | Tool | Title | What it does | Grant |
 | --- | --- | --- | --- |
-| `pricing_snapshot_import` | Import a pricing snapshot | Import supplied, dated ASC price-point, equalisation and schedule evidence for one explicit account, app and typed product. | write |
+| `pricing_snapshot_import` | Import a pricing snapshot | Import supplied, dated ASC price-point, equalization and schedule evidence for one explicit account, app and typed product. | write |
 | `pricing_plan_save` | Save a price plan | Save an immutable local price-plan revision from one stored snapshot (supplied or captured). | write |
-| `pricing_get` | Read pricing | Read local pricing snapshots, territories, points, directional equalisation links, schedules, plan heads or immutable revisions/rows, and stored App Store Connect pricing captures and currency references. | read |
+| `pricing_get` | Read pricing | Read local pricing snapshots, territories, points, directional equalization links, schedules, plan heads or immutable revisions/rows, and stored App Store Connect pricing captures and currency references. | read |
 | `pricing_compare` | Compare price plans | Compare two immutable pricing revisions for the same account, app and typed product. | read |
 | `pricing_export` | Export a price plan | Read a deterministic JSON or formula-safe CSV export of one immutable pricing revision. | read |
 | `pricing_capture_start` | Read prices from Apple | Start a durable, GET-only App Store Connect pricing read for this project's bound app. | collect |
@@ -239,9 +261,9 @@ Apple Ads: campaign reports, eligibility, bid references and paused drafts. 10 t
 | `ads_draft_plan_create` | Prepare paused Apple Ads draft | Prepare and validate a local paused Apple Ads draft plan (ads-draft-plan/1) with PAUSED campaign, PAUSED ad group (Search Match OFF by default), bounded EXACT/BROAD keyword batch, and optional Custom Product Page ad variation. | write |
 | `ads_draft_plan_get` | Read Apple Ads write plans | Read locally prepared Apple Ads draft and live-change plans (view plans) or one plan with its attempt journal and partial-draft recovery state (view plan). | read |
 | `ads_live_change_plan_create` | Prepare live Apple Ads change | Prepare a local live Apple Ads campaign status/budget change plan (ads-live-change-plan/1) with account allocation impact checks, honest spend-average disclosure, and a prepared revert payload. | write |
-| `ads_archive_sync` | Sync Apple Ads archive | Sync daily Apple Ads campaign and keyword reports (granularity: DAILY, max 90 days) into local workspace storage, normalising spend to integer minor units and tracking fetched_at, restated_count and the 14-day attribution restatement window. | collect |
+| `ads_archive_sync` | Sync Apple Ads archive | Sync daily Apple Ads campaign and keyword reports (granularity: DAILY, max 90 days) into local workspace storage, normalizing spend to integer minor units and tracking fetched_at, restated_count and the 14-day attribution restatement window. | collect |
 | `ads_cooccurrence_get` | Read organic vs paid matrix | Read the Organic-vs-Paid Co-Occurrence Matrix from local workspace storage for one project and storefront over 7, 14, 30 or 90 days, joining archived daily Apple Ads keywords with organic search ranks and storefront App Store analytics. | read |
-| `ads_change_outcomes_get` | Read change outcomes | Read automatic before/after change outcomes from local workspace storage for a project release markers and executed Outbox publish plans over symmetric 7, 14 or 28 day windows across organic ranks, App Store analytics and archived Apple Ads. | read |
+| `ads_change_outcomes_get` | Read change outcomes | Read automatic before/after change outcomes from local workspace storage for a project's release markers and executed Outbox publish plans over symmetric 7, 14 or 28 day windows across organic ranks, App Store analytics and archived Apple Ads. | read |
 
 ## sync
 
