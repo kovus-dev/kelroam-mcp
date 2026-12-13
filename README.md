@@ -84,7 +84,7 @@ node packages/npm/kelroam-mcp/bin/kelroam-mcp.js --profile <name>
 - **With the app installed**, it finds the `aso` launcher in your data folder and runs `aso mcp --profile <name>`, passing your other arguments, stdin, stdout, the exit code and signals straight through. Create the profile first in Settings › Agent access.
 - **Without the app**, it only lists Kelroam's tools, from [data/tools.json](data/tools.json), so MCP directories and hosts can see them. Every tool call returns an error that says Kelroam isn't installed and links to the download and setup pages.
 
-It isn't on npm yet. Once it is, `npx -y kelroam-mcp --profile <name>` will do the same. The [Dockerfile](Dockerfile) runs it in a container for MCP directories; the app isn't in the image, so there it only lists the tools.
+It isn't published to npm. Run it from a copy of this repository as shown above, and don't install a `kelroam-mcp` package from npm: it isn't ours. The [Dockerfile](Dockerfile) runs it in a container for MCP directories; the app isn't in the image, so there it only lists the tools.
 
 ## Claude Code plugin
 
