@@ -6,7 +6,7 @@ This is the tool list kelroam.com publishes at [kelroam.com/agents/#tools](https
 
 - API version: `1.6`
 - Tools: 174
-- Catalog SHA-256: `dd5967b0048011f1b7fc8a427fb805d12b8eaee784cded55ab7bffadd77a94ba`
+- Catalog SHA-256: `18abedd3ecc7a1610aab2930e63023094a07c16c696b09fc87b9747683a494c0`
 
 The same hash is `catalogue.catalogue_hash` in `workspace_describe` and `catalogue_hash` in `aso tools --json`. If yours differs, your Kelroam is a different version from the one this list was read from: run `aso tools` (or `aso help <tool>`) for the list your installed app serves.
 
@@ -255,9 +255,9 @@ Apple Ads: campaign reports, eligibility, bid references and paused drafts. 10 t
 | Tool | Title | What it does | Grant |
 | --- | --- | --- | --- |
 | `ads_accounts_list` | List Apple Ads accounts | List registered Apple Ads accounts from local control storage: adAccountId, display name, currency, role class, probe status and capabilities. | read |
-| `ads_report_query` | Read Apple Ads report | Run a read-only single-request Apple Ads Platform API v1 report (campaigns, adgroups, keywords or searchterms) over 7, 30, 90 or 365 days in the account currency. | read |
-| `ads_bid_reference` | Compare Apple Ads bids | Compare live Apple Ads keyword bids against Apple insights.bidRecommendation (low, suggested, high) and a dated, cited public CPT benchmark reference. | read |
-| `ads_country_plan` | Plan Apple Ads countries | Rank candidate App Storefronts for Apple Ads by combining live app eligibility (eligibilities/apps/query), workspace stored App Store analytics, and stored official Apple Ads Popularity snapshots, citing every signal source. | read |
+| `ads_report_query` | Read Apple Ads report | Run a read-only single-request Apple Ads Platform API v1 report (campaigns, adgroups, keywords or searchterms) over 7, 30, 90 or 365 days in the account currency. | collect |
+| `ads_bid_reference` | Compare Apple Ads bids | Compare live Apple Ads keyword bids against Apple insights.bidRecommendation (low, suggested, high) and a dated, cited public CPT benchmark reference. | collect |
+| `ads_country_plan` | Plan Apple Ads countries | Rank candidate App Storefronts for Apple Ads by combining live app eligibility (eligibilities/apps/query), workspace stored App Store analytics, and stored official Apple Ads Popularity snapshots, citing every signal source. | collect |
 | `ads_draft_plan_create` | Prepare paused Apple Ads draft | Prepare and validate a local paused Apple Ads draft plan (ads-draft-plan/1) with PAUSED campaign, PAUSED ad group (Search Match OFF by default), bounded EXACT/BROAD keyword batch, and optional Custom Product Page ad variation. | write |
 | `ads_draft_plan_get` | Read Apple Ads write plans | Read locally prepared Apple Ads draft and live-change plans (view plans) or one plan with its attempt journal and partial-draft recovery state (view plan). | read |
 | `ads_live_change_plan_create` | Prepare live Apple Ads change | Prepare a local live Apple Ads campaign status/budget change plan (ads-live-change-plan/1) with account allocation impact checks, honest spend-average disclosure, and a prepared revert payload. | write |

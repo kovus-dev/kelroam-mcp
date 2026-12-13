@@ -2,7 +2,7 @@
   "source": "https://kelroam.com/agents/#tools",
   "note": "The tool list Kelroam's website publishes, read from the desktop app's tool catalog. Regenerate docs/tools.md with: node scripts/generate-tools-doc.mjs",
   "api_version": "1.6",
-  "catalogue_hash": "dd5967b0048011f1b7fc8a427fb805d12b8eaee784cded55ab7bffadd77a94ba",
+  "catalogue_hash": "18abedd3ecc7a1610aab2930e63023094a07c16c696b09fc87b9747683a494c0",
   "count": 174,
   "groups": {
     "core": [
@@ -1199,21 +1199,21 @@
       "name": "ads_report_query",
       "title": "Read Apple Ads report",
       "summary": "Run a read-only single-request Apple Ads Platform API v1 report (campaigns, adgroups, keywords or searchterms) over 7, 30, 90 or 365 days in the account currency.",
-      "grant": "read",
+      "grant": "collect",
       "group": "ads"
     },
     {
       "name": "ads_bid_reference",
       "title": "Compare Apple Ads bids",
       "summary": "Compare live Apple Ads keyword bids against Apple insights.bidRecommendation (low, suggested, high) and a dated, cited public CPT benchmark reference.",
-      "grant": "read",
+      "grant": "collect",
       "group": "ads"
     },
     {
       "name": "ads_country_plan",
       "title": "Plan Apple Ads countries",
       "summary": "Rank candidate App Storefronts for Apple Ads by combining live app eligibility (eligibilities/apps/query), workspace stored App Store analytics, and stored official Apple Ads Popularity snapshots, citing every signal source.",
-      "grant": "read",
+      "grant": "collect",
       "group": "ads"
     },
     {
