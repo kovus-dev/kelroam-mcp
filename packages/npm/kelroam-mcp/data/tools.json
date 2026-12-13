@@ -2,8 +2,8 @@
   "source": "https://kelroam.com/agents/#tools",
   "note": "The tool list Kelroam's website publishes, read from the desktop app's tool catalog. Regenerate docs/tools.md with: node scripts/generate-tools-doc.mjs",
   "api_version": "1.6",
-  "catalogue_hash": "17ce16e2eaec603062b4e024396d22ed9d51399834d4bee20b9ff33f43a7edaa",
-  "count": 152,
+  "catalogue_hash": "dd5967b0048011f1b7fc8a427fb805d12b8eaee784cded55ab7bffadd77a94ba",
+  "count": 174,
   "groups": {
     "core": [
       "workspace_describe",
@@ -64,7 +64,29 @@
       "keyword_trends_get",
       "position_bands_get",
       "competitor_screenshots_get",
-      "competitor_screenshots_fetch"
+      "competitor_screenshots_fetch",
+      "opportunities_get",
+      "keyword_alternatives_get",
+      "market_opportunities_get",
+      "weekly_report_get",
+      "experiments_list",
+      "experiment_get",
+      "experiment_create",
+      "experiment_update",
+      "product_items_list",
+      "product_item_get",
+      "product_item_create",
+      "product_item_update",
+      "rising_apps_get",
+      "research_sources_list",
+      "website_checks_list",
+      "website_checks_save",
+      "competitor_offers_list",
+      "competitor_offers_save",
+      "portfolio_intelligence_get",
+      "investigations_list",
+      "investigation_get",
+      "investigation_save"
     ],
     "metadata": [
       "draft_version",
@@ -238,14 +260,14 @@
     {
       "name": "competitor_add",
       "title": "Add a competitor",
-      "summary": "Add competitor: Apple identity without fetching, or dated attributed Manual evidence.",
+      "summary": "Add competitor: Apple identity without fetching, or dated attributed manual evidence.",
       "grant": "write",
       "group": "research"
     },
     {
       "name": "competitor_update",
       "title": "Update a competitor",
-      "summary": "Update competitor: notes, archive state and dated Manual annotations; fetched snapshots remain immutable.",
+      "summary": "Update competitor: notes, archive state and dated manual annotations; fetched snapshots remain immutable.",
       "grant": "write",
       "group": "research"
     },
@@ -259,7 +281,7 @@
     {
       "name": "keywords_add",
       "title": "Add keywords",
-      "summary": "Add keywords: atomic batch with attributed origins, duplicate handling and explicit localisation links.",
+      "summary": "Add keywords: atomic batch with attributed origins, duplicate handling and explicit localization links.",
       "grant": "write",
       "group": "core"
     },
@@ -350,7 +372,7 @@
     {
       "name": "draft_get",
       "title": "Read a metadata draft",
-      "summary": "Draft: bounded core fields, Editorial author, frozen evidence and optional long text handles.",
+      "summary": "Draft: bounded core fields, editorial author, frozen evidence and optional long text handles.",
       "grant": "read",
       "group": "core"
     },
@@ -371,14 +393,14 @@
     {
       "name": "draft_update",
       "title": "Update a metadata draft",
-      "summary": "Update working draft exact fields and Editorial audit notes.",
+      "summary": "Update working draft exact fields and editorial audit notes.",
       "grant": "write",
       "group": "core"
     },
     {
       "name": "draft_validate",
       "title": "Check a metadata draft",
-      "summary": "Validate draft exact stored or preview text: lengths, Unicode, coverage and Deterministic diagnostics.",
+      "summary": "Validate draft exact stored or preview text: lengths, Unicode, coverage and deterministic diagnostics.",
       "grant": "read",
       "group": "core"
     },
@@ -399,14 +421,14 @@
     {
       "name": "release_marker_create",
       "title": "Add a release marker",
-      "summary": "Create attributed Manual release event with explicit day or instant precision.",
+      "summary": "Create attributed manual release event with explicit day or instant precision.",
       "grant": "write",
       "group": "metadata"
     },
     {
       "name": "release_marker_update",
       "title": "Update a release marker",
-      "summary": "Update Manual marker facts or local archive state; provider event facts stay immutable.",
+      "summary": "Update manual marker facts or local archive state; provider event facts stay immutable.",
       "grant": "write",
       "group": "metadata"
     },
@@ -672,7 +694,7 @@
     {
       "name": "pricing_snapshot_import",
       "title": "Import a pricing snapshot",
-      "summary": "Import supplied, dated ASC price-point, equalisation and schedule evidence for one explicit account, app and typed product.",
+      "summary": "Import supplied, dated ASC price-point, equalization and schedule evidence for one explicit account, app and typed product.",
       "grant": "write",
       "group": "pricing"
     },
@@ -686,7 +708,7 @@
     {
       "name": "pricing_get",
       "title": "Read pricing",
-      "summary": "Read local pricing snapshots, territories, points, directional equalisation links, schedules, plan heads or immutable revisions/rows, and stored App Store Connect pricing captures and currency references.",
+      "summary": "Read local pricing snapshots, territories, points, directional equalization links, schedules, plan heads or immutable revisions/rows, and stored App Store Connect pricing captures and currency references.",
       "grant": "read",
       "group": "pricing"
     },
@@ -853,7 +875,7 @@
     },
     {
       "name": "ai_usage_summary",
-      "title": "Summarise AI usage",
+      "title": "Summarize AI usage",
       "summary": "AI usage summary: calls, repair attempts, retried runs, failures, pauses and tokens per AI, model and task, counted from the AI calls and workflow runs this data folder already records.",
       "grant": "read",
       "group": "workflow"
@@ -987,7 +1009,7 @@
     {
       "name": "competitor_screenshots_get",
       "title": "Read competitor screenshots",
-      "summary": "Read the App Store screenshots that saved competitors (and the project's own app) show in one storefront: one set per app and device family (iphone, ipad), with the source, storefront, fetch and check times, whether it is stale, and each image's order, pixel size, plain-file path and source URL.",
+      "summary": "Read saved App Store screenshots of competitors or the project app in one storefront.",
       "grant": "read",
       "group": "research"
     },
@@ -1092,7 +1114,7 @@
     {
       "name": "ppo_tests_sync",
       "title": "Fetch Apple PPO tests",
-      "summary": "Read the linked app's Product Page Optimisation (PPO) tests from App Store Connect through a durable job, using GET requests only (GET /v1/apps/{id}/appStoreVersionExperimentsV2): each experiment's ID, name, platform, traffic proportion, state, review requirement, start date and end date.",
+      "summary": "Read the linked app's Product Page Optimization (PPO) tests from App Store Connect through a durable job, using GET requests only (GET /v1/apps/{id}/appStoreVersionExperimentsV2): each experiment's ID, name, platform, traffic proportion, state, review requirement, start date and end date.",
       "grant": "collect",
       "group": "metadata"
     },
@@ -1141,7 +1163,7 @@
     {
       "name": "publish_cpp_plan_create",
       "title": "Prepare a CPP lifecycle plan",
-      "summary": "Prepare a frozen Unified Outbox plan for the full ASC 4.5.1 Custom Product Pages lifecycle: update name/visible/deepLink/copy, duplicate from customProductPageTemplate, delete a CPP, link/unlink appKeywords with inline Apple Ads popularity, upload/replace/remove App Asset Library media (no-MD5 commit, 200-request cap), or submit/withdraw for App Review.",
+      "summary": "Prepare a frozen Unified Outbox plan for the full ASC 4.5.1 Custom Product Pages lifecycle: update name/visible/deepLink/copy, duplicate from customProductPageTemplate, delete a CPP, link/unlink appKeywords with inline Apple Ads popularity, upload/replace/remove App Asset Library media (committed without an MD5 checksum, 200-request cap), or submit/withdraw for App Review.",
       "grant": "write",
       "group": "publishing"
     },
@@ -1218,7 +1240,7 @@
     {
       "name": "ads_archive_sync",
       "title": "Sync Apple Ads archive",
-      "summary": "Sync daily Apple Ads campaign and keyword reports (granularity: DAILY, max 90 days) into local workspace storage, normalising spend to integer minor units and tracking fetched_at, restated_count and the 14-day attribution restatement window.",
+      "summary": "Sync daily Apple Ads campaign and keyword reports (granularity: DAILY, max 90 days) into local workspace storage, normalizing spend to integer minor units and tracking fetched_at, restated_count and the 14-day attribution restatement window.",
       "grant": "collect",
       "group": "ads"
     },
@@ -1232,7 +1254,7 @@
     {
       "name": "ads_change_outcomes_get",
       "title": "Read change outcomes",
-      "summary": "Read automatic before/after change outcomes from local workspace storage for a project release markers and executed Outbox publish plans over symmetric 7, 14 or 28 day windows across organic ranks, App Store analytics and archived Apple Ads.",
+      "summary": "Read automatic before/after change outcomes from local workspace storage for a project's release markers and executed Outbox publish plans over symmetric 7, 14 or 28 day windows across organic ranks, App Store analytics and archived Apple Ads.",
       "grant": "read",
       "group": "ads"
     },
@@ -1242,6 +1264,160 @@
       "summary": "Remote sync status: whether opt-in TLS 1.3 MCP forwarding is listening, wire version, pinned host SHA-256 fingerprint, idle-stop lease expiry and paired device count.",
       "grant": "read",
       "group": "sync"
+    },
+    {
+      "name": "opportunities_get",
+      "title": "Find keyword opportunities",
+      "summary": "Find actionable opportunities across the project’s markets from saved iPhone searches in the last 30 days.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "weekly_report_get",
+      "title": "Read a weekly app report",
+      "summary": "Review one linked app for a completed Monday–Sunday week in the workspace time zone.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "experiments_list",
+      "title": "List app experiments",
+      "summary": "List local experiments for this linked app.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "experiment_get",
+      "title": "Review an experiment",
+      "summary": "Read a local experiment with daily values for matching windows before and after a change, excluding the change day.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "experiment_create",
+      "title": "Record an app experiment",
+      "summary": "Record a local listing experiment for a linked app.",
+      "grant": "write",
+      "group": "research"
+    },
+    {
+      "name": "experiment_update",
+      "title": "Update an app experiment",
+      "summary": "Edit, start, review, archive or restore a local experiment.",
+      "grant": "write",
+      "group": "research"
+    },
+    {
+      "name": "keyword_alternatives_get",
+      "title": "Find less competitive keywords",
+      "summary": "Compare related phrases or exact local variants in one storefront and language.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "market_opportunities_get",
+      "title": "Compare keywords across countries",
+      "summary": "Compare the same search across active storefronts with the same keyword language.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "product_items_list",
+      "title": "List product research",
+      "summary": "List local product ideas, checks and release tasks for an app or concept, newest update first.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "product_item_get",
+      "title": "Read a product research item",
+      "summary": "Read a product item and its unverified evidence.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "product_item_create",
+      "title": "Save a product research item",
+      "summary": "Record a project-local idea, research question or release task, optionally with a version, due date and dated evidence.",
+      "grant": "write",
+      "group": "research"
+    },
+    {
+      "name": "product_item_update",
+      "title": "Update a product research item",
+      "summary": "Change, archive or restore a local product item using its current revision.",
+      "grant": "write",
+      "group": "research"
+    },
+    {
+      "name": "rising_apps_get",
+      "title": "Find rising apps",
+      "summary": "Compare stored Apple iTunes RSS positions in one active storefront and category.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "research_sources_list",
+      "title": "Choose research sources",
+      "summary": "Find sources for product research by topic and access type, with prerequisites, cost limits, evidence to collect and alternatives.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "website_checks_list",
+      "title": "Review website links",
+      "summary": "Read the latest dated website report for a linked app.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "website_checks_save",
+      "title": "Save website checks",
+      "summary": "Save one dated local report of published links.",
+      "grant": "write",
+      "group": "research"
+    },
+    {
+      "name": "competitor_offers_list",
+      "title": "Review competitor offers",
+      "summary": "Read local competitor profiles and offer history, newest first.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "competitor_offers_save",
+      "title": "Save competitor evidence",
+      "summary": "Append 1–25 dated observations for an app or its peers.",
+      "grant": "write",
+      "group": "research"
+    },
+    {
+      "name": "portfolio_intelligence_get",
+      "title": "Review portfolio intelligence",
+      "summary": "Review active projects in name order or select one project.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "investigations_list",
+      "title": "List saved investigations",
+      "summary": "List tracked research questions and revisions for active projects, most recent first.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "investigation_get",
+      "title": "Investigate an evidence gap",
+      "summary": "Inspect evidence gaps and a scoped research plan.",
+      "grant": "read",
+      "group": "research"
+    },
+    {
+      "name": "investigation_save",
+      "title": "Save an investigation",
+      "summary": "Track the current evidence baseline, append reviewed observations or archive a local investigation.",
+      "grant": "write",
+      "group": "research"
     }
   ]
 }
