@@ -1,7 +1,7 @@
 {
   "name": "kelroam",
   "displayName": "Kelroam",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "App Store Optimization skills for iOS apps: an ASO pass with the Kelroam desktop app's MCP tools, and an App Store listing check that works without the app. Also starts the Kelroam MCP server from the installed app with the agent profile claude-code.",
   "author": {
     "name": "Kelroam",

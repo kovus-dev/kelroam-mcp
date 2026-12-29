@@ -82,7 +82,7 @@ export function checkListing(listing, { locale = 'en' } = {}) {
       if (counts.characters > spec.max) {
         add('error', key, `${counts.characters} characters and ${counts.bytes} bytes, over the limit of 100 whether it counts characters or bytes.`, VERSION_INFO);
       } else if (counts.bytes > spec.max) {
-        add('warning', key, `${counts.characters} characters but ${counts.bytes} UTF-8 bytes. App Store Connect Help states the keyword limit as 100 bytes (${VERSION_INFO}); Apple's App Store search page states it as 100 characters (${SEARCH}). Save it in App Store Connect to see which applies.`, VERSION_INFO);
+        add('warning', key, `${counts.characters} characters but ${counts.bytes} UTF-8 bytes. Apple’s Help lists 100 bytes (${VERSION_INFO}) and its search guide lists 100 characters (${SEARCH}). App Store Connect accepted fields over 100 bytes in Kelroam’s tests. Apple does not say how much it indexes. See https://kelroam.com/guides/app-store-character-limits/#utf8-bytes`, VERSION_INFO);
       }
       const nfcBytes = encoder.encode(value.normalize('NFC')).length;
       if (nfcBytes < counts.bytes) add('note', key, `Composing accented letters (Unicode NFC) would save ${counts.bytes - nfcBytes} bytes with no visible change.`, VERSION_INFO);
@@ -90,8 +90,10 @@ export function checkListing(listing, { locale = 'en' } = {}) {
       add('error', key, `${used} characters, ${used - spec.max} over the limit of ${spec.max}.`, spec.source);
     }
     if (spec.min && counts.characters < spec.min) add('error', key, `${counts.characters} character(s); Apple asks for at least ${spec.min}.`, spec.source);
-    if (INDEXED.includes(key) && row.left > 0) {
-      add('note', key, `${row.left} ${spec.unit} unused.`, key === 'keywords' ? SEARCH : spec.source);
+    // Keep byte-based JSON fields compatible. Display remaining space in characters.
+    const available = row.characters_left ?? row.left;
+    if (INDEXED.includes(key) && available > 0) {
+      add('note', key, `${available} ${available === 1 ? 'character' : 'characters'} unused.`, key === 'keywords' ? SEARCH : spec.source);
     }
   }
 
@@ -169,8 +171,8 @@ export function parseArgs(argv) {
 function format(result) {
   const out = [];
   const rows = Object.entries(result.fields).map(([key, f]) => {
-    const used = f.unit === 'bytes' ? `${f.bytes} bytes (${f.characters} chars)` : `${f.characters} chars`;
-    return [FIELDS[key].label, used, `${f.limit} ${f.unit}`, String(f.left)];
+    const used = key === 'keywords' ? `${f.characters} chars (${f.bytes} bytes)` : `${f.characters} chars`;
+    return [FIELDS[key].label, used, `${f.limit} characters`, String(f.characters_left ?? f.left)];
   });
   if (!rows.length) return 'No listing fields given.';
   const head = ['Field', 'Used', 'Limit', 'Left'];

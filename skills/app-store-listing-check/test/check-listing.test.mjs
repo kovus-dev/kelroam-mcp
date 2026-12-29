@@ -15,7 +15,7 @@ test('ASCII: counts, limits and unused space', () => {
   assert.equal(r.fields.subtitle.characters, 31);
   assert.ok(has(r, 'error', '1 over the limit of 30'));
   assert.equal(r.fields.keywords.bytes, 15);
-  assert.ok(has(r, 'note', '85 bytes unused'));
+  assert.ok(has(r, 'note', '85 characters unused'));
   assert.ok(has(r, 'note', '20 characters unused'));
 });
 
@@ -93,4 +93,19 @@ test('command line: flags, JSON output and exit codes', () => {
   assert.equal(JSON.parse(out).fields.keywords.bytes, 15);
   assert.throws(() => execFileSync(process.execPath, [script, '--name', 'x'.repeat(31)], { stdio: 'pipe' }), (e) => e.status === 1);
   assert.throws(() => execFileSync(process.execPath, [script, '--bogus'], { stdio: 'pipe' }), (e) => e.status === 2);
+});
+
+test('keyword guidance keeps the byte count and shows remaining characters', () => {
+  const word = '旅'.repeat(34);
+  const result = checkListing({ keywords: word });
+  assert.equal(result.fields.keywords.left, -2);
+  assert.equal(result.fields.keywords.unit, 'bytes');
+  assert.ok(has(result, 'note', '66 characters unused'));
+  assert.ok(has(result, 'warning', 'https://kelroam.com/guides/app-store-character-limits/#utf8-bytes'));
+  const out = execFileSync(process.execPath, [script, '--keywords', word], { encoding: 'utf8' });
+  assert.match(out, /34 chars \(102 bytes\)\s+100 characters\s+66/u);
+  assert.ok(has(checkListing({ keywords: '旅'.repeat(99) }), 'note', '1 character unused'));
+  const full = checkListing({ keywords: '旅'.repeat(100) });
+  assert.equal(full.fields.keywords.characters_left, 0);
+  assert.ok(!full.findings.some((f) => f.severity === 'error' || f.message.includes('unused')));
 });
