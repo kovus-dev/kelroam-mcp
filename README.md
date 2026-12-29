@@ -10,6 +10,14 @@ Kelroam is a desktop app for App Store Optimization, for iOS developers, on Wind
 
 [skills/app-store-listing-check/](skills/app-store-listing-check/SKILL.md) is an agent skill with a small Node script and no dependencies. It checks an app name, subtitle, keyword field, promotional text, description and What's New against the limits Apple documents, counting characters and UTF-8 bytes. It flags words repeated across the name, subtitle and keywords, singular and plural duplicates, spaces after commas in the keyword field, and unused space. It checks text against documented limits and doesn't look up keyword popularity or ranks.
 
+To install just the listing check with the [Skills CLI](https://github.com/vercel-labs/skills), run this in your project and choose your coding agent when prompted.
+
+```sh
+npx skills add kovus-dev/kelroam-mcp --skill app-store-listing-check
+```
+
+The listing check runs locally without a Kelroam account or the desktop app. For a published app, you can also [check a public search phrase in 12 countries](https://kelroam.com/tools/app-rank-checker/). That separate browser tool sends your app lookup and phrase to Apple. Keep private drafts in the local check.
+
 To install it for Claude Code, install the [Claude Code plugin](#claude-code-plugin), or copy the folder into your personal skills folder:
 
 ```sh
@@ -142,9 +150,11 @@ The full list, with each tool's grant: [docs/tools.md](docs/tools.md).
 - [skills/kelroam-aso/](skills/kelroam-aso/SKILL.md): a Claude Code skill for running an ASO pass with the Kelroam tools. Copy the `kelroam-aso` folder into `~/.claude/skills/` or your project's `.claude/skills/`.
 - [skills/app-store-listing-check/](skills/app-store-listing-check/SKILL.md): the listing check above, which works without Kelroam. Its tests run with `node --test skills/app-store-listing-check/test/`.
 - [data/tools.json](data/tools.json) and [scripts/generate-tools-doc.mjs](scripts/generate-tools-doc.mjs): the tool data and the script that writes `docs/tools.md` (`node scripts/generate-tools-doc.mjs`). After a Kelroam release that changes the tools, `node scripts/update-tools.mjs <tools.generated.json>` rewrites the data, the launcher's copy and the reference together.
-- [packages/npm/kelroam-mcp/](packages/npm/kelroam-mcp/README.md): the [open launcher](#open-launcher). Its tests run with `npm test` from the repository root.
+- [packages/npm/kelroam-mcp/](packages/npm/kelroam-mcp/README.md): the [open launcher](#open-launcher).
 - [packages/](packages/): placeholder `kelroam` packages for npm and PyPI and a `kelroam-mcp` package for PyPI. They don't contain the server. Running them prints where to get it and exits.
 - [.claude-plugin/](.claude-plugin/): the [Claude Code plugin](#claude-code-plugin) and marketplace manifests.
+
+To test the launcher, listing checker and skill discovery, run `npm ci` and then `npm test` from the repository root. Only the discovery tests need the YAML package.
 
 ## Links
 

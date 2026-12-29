@@ -1,6 +1,9 @@
 ---
 name: kelroam-aso
-description: Run an App Store Optimization pass for an iOS app through the Kelroam desktop app's local MCP server (the `kelroam` server): read the workspace, research keywords, compare competitors, draft and validate metadata, and prepare plans for the owner. Use when the user asks for ASO, App Store keywords, listing or metadata drafts, competitor checks or a submission check and the `kelroam` MCP tools are connected. Agents never publish; the owner reviews and runs every App Store Connect or Apple Ads plan from the Outbox in the desktop app.
+description: >-
+  Run an App Store Optimization pass for an iOS app through the Kelroam desktop app's local MCP server (the `kelroam` server): read the workspace, research keywords, compare competitors, draft and validate metadata, and prepare plans for the owner.
+  Use when the user asks for ASO, App Store keywords, listing or metadata drafts, competitor checks or a submission check and the `kelroam` MCP tools are connected.
+  Agents never publish; the owner reviews and runs every App Store Connect or Apple Ads plan from the Outbox in the desktop app.
 ---
 
 # Kelroam ASO pass
