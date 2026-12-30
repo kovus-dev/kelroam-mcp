@@ -18,6 +18,8 @@ npx skills add kovus-dev/kelroam-mcp --skill app-store-listing-check
 
 The listing check runs locally without a Kelroam account or the desktop app. For a published app, you can also [check a public search phrase in 12 countries](https://kelroam.com/tools/app-rank-checker/). That separate browser tool sends your app lookup and phrase to Apple. Keep private drafts in the local check.
 
+For multilingual keywords, the checker shows both characters and UTF-8 bytes. In a [save test on one app](https://kelroam.com/guides/app-store-character-limits/#utf8-bytes), App Store Connect accepted 32 fields over 100 bytes. That result tells us which fields saved. How much text Apple indexed remains unknown.
+
 To install it for Claude Code, install the [Claude Code plugin](#claude-code-plugin), or copy the folder into your personal skills folder:
 
 ```sh

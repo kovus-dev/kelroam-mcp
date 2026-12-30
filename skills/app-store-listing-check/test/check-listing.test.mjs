@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { checkListing, countText, parseArgs } from '../scripts/check-listing.mjs';
 
@@ -101,11 +102,23 @@ test('keyword guidance keeps the byte count and shows remaining characters', () 
   assert.equal(result.fields.keywords.left, -2);
   assert.equal(result.fields.keywords.unit, 'bytes');
   assert.ok(has(result, 'note', '66 characters unused'));
-  assert.ok(has(result, 'warning', 'https://kelroam.com/guides/app-store-character-limits/#utf8-bytes'));
+  assert.ok(has(result, 'warning', 'https://developer.apple.com/app-store/search/'));
+  assert.ok(has(result, 'warning', 'https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information'));
   const out = execFileSync(process.execPath, [script, '--keywords', word], { encoding: 'utf8' });
   assert.match(out, /34 chars \(102 bytes\)\s+100 characters\s+66/u);
   assert.ok(has(checkListing({ keywords: '旅'.repeat(99) }), 'note', '1 character unused'));
   const full = checkListing({ keywords: '旅'.repeat(100) });
   assert.equal(full.fields.keywords.characters_left, 0);
   assert.ok(!full.findings.some((f) => f.severity === 'error' || f.message.includes('unused')));
+});
+
+test('the standalone instructions and reports link only to Apple documentation', () => {
+  const instructions = readFileSync(new URL('../SKILL.md', import.meta.url), 'utf8');
+  const input = JSON.stringify({ name: 'Trip Notes', keywords: '旅'.repeat(34) });
+  const run = (...args) => execFileSync(process.execPath, [script, '-', ...args], { input, encoding: 'utf8' });
+  for (const source of [instructions, run(), run('--json')]) {
+    const links = source.match(/https?:\/\/[^\s)"<>]+/gu) ?? [];
+    assert.ok(links.length, 'Keep the primary references for the reported limits');
+    for (const link of links) assert.equal(new URL(link).origin, 'https://developer.apple.com', link);
+  }
 });

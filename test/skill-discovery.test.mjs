@@ -16,3 +16,20 @@ for (const name of ['kelroam-aso', 'app-store-listing-check']) {
     assert.ok(header.description.trim(), 'The skill needs a description');
   });
 }
+
+test('the ASO research example previews a single position check without app lookups', () => {
+  const text = readFileSync(new URL('../skills/kelroam-aso/SKILL.md', import.meta.url), 'utf8');
+  const examples = [...text.matchAll(/```json\s+([\s\S]*?)```/gu)].map(([, json]) => JSON.parse(json));
+  const requests = examples.filter((example) => Array.isArray(example.operations));
+  assert.ok(requests.length, 'Provide a runnable preview for collection');
+  for (const request of requests) {
+    assert.ok(request.project_id && request.idempotency_key);
+    assert.equal(request.dry_run, true);
+    assert.equal(request.hydration?.mode, 'none');
+    assert.equal(request.operations.length, 1);
+    const [operation] = request.operations;
+    assert.equal(operation.op, 'search');
+    assert.ok(operation.term && operation.country && operation.keyword_language);
+    assert.equal(operation.limit, 100, 'Only this depth supplies a comparable keyword position');
+  }
+});
