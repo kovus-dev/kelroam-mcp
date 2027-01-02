@@ -6,7 +6,7 @@ This is the tool list kelroam.com publishes at [kelroam.com/agents/#tools](https
 
 - API version: `1.6`
 - Tools: 174
-- Catalog SHA-256: `9707f02cc5dfb204a5651386ab67913851eab302191e4b89863a0b5e316367c7`
+- Catalog SHA-256: `f94cddae4b5c32e76704535d0c1c90bb42416d90081c67d57124ef045f2cbd3b`
 
 The same hash is `catalogue.catalogue_hash` in `workspace_describe` and `catalogue_hash` in `aso tools --json`. If yours differs, your Kelroam is a different version from the one this list was read from: run `aso tools` (or `aso help <tool>`) for the list your installed app serves.
 
@@ -189,8 +189,8 @@ Publishing: plans for the owner to review and run. 27 tools.
 | --- | --- | --- | --- |
 | `publish_plan_create` | Prepare a metadata plan | Prepare an immutable, 15-minute App Store Connect editable-metadata plan using GET only. | write |
 | `publish_plan_get` | Read metadata plans | Read a bounded publication plan list or immutable review diff, including verified and outcome-unknown journal steps. | read |
-| `publish_binding_get` | Read the App Store binding | Read the explicit App Store Connect binding and local readiness for one project. | read |
-| `publish_copy_plan_create` | Prepare a copy plan | Prepare an immutable full-copy plan using GET only, for existing paired locales in an existing Prepare for Submission iOS version. | write |
+| `publish_binding_get` | Read the App Store binding | Read which App Store Connect app and keys the owner chose for publishing one project (its binding), and whether they are ready on this computer. | read |
+| `publish_copy_plan_create` | Prepare a copy plan | Prepare an immutable full-copy plan using GET only, for languages the listing already has in App Store Connect, on an existing iOS version in Prepare for Submission. | write |
 | `publish_copy_plan_get` | Read copy plans | Read retained full-copy plans or a bounded change manifest without contacting Apple. | read |
 | `publish_copy_plan_text_get` | Read copy plan text | Read one exact UTF-8 chunk of a captured full-copy plan field. | read |
 | `publish_listing_plan_create` | Prepare a listing plan | Prepare a frozen complete-listing plan or write candidate using GET only. | write |
@@ -210,8 +210,8 @@ Publishing: plans for the owner to review and run. 27 tools.
 | `publish_in_app_event_plan_get` | Read in-app event uploads | Read retained in-app event upload plans for a project (optionally one planned event), or one plan's before and after rows. | read |
 | `publish_review_reply_plan_create` | Prepare a review reply | Prepare a frozen plan to post, replace or remove a public developer reply on one archived App Store customer review. | write |
 | `publish_review_reply_plan_get` | Read review reply plans | Read retained customer review reply plans for a project (view plans, optionally filtered to one review_id), one plan's bounded summary and before/after descriptors (view plan), or exact UTF-8 text chunks for review_body, before_response or after_response (view text). | read |
-| `publish_cpp_plan_create` | Prepare a CPP lifecycle plan | Prepare a frozen Unified Outbox plan for the full ASC 4.5.1 Custom Product Pages lifecycle: update name/visible/deepLink/copy, duplicate from customProductPageTemplate, delete a CPP, link/unlink appKeywords with inline Apple Ads popularity, upload/replace/remove App Asset Library media (committed without an MD5 checksum, 200-request cap), or submit/withdraw for App Review. | write |
-| `publish_cpp_plan_get` | Read CPP lifecycle plans | Read queued or completed ASC 4.5.1 Custom Product Page lifecycle plans, including impact preview (rank-at-risk, CPP/Ads warnings), prepared revert preview, inline Apple Ads keyword popularity, and before/after rows. | read |
+| `publish_cpp_plan_create` | Prepare a CPP lifecycle plan | Prepare a frozen plan to change custom product pages in App Store Connect, for the owner's Outbox: update name/visible/deepLink/copy, duplicate from customProductPageTemplate, delete a CPP, link/unlink appKeywords with inline Apple Ads popularity, upload/replace/remove App Asset Library media (committed without an MD5 checksum, 200-request cap), or submit/withdraw for App Review. | write |
+| `publish_cpp_plan_get` | Read CPP lifecycle plans | Read queued or completed plans to change custom product pages in App Store Connect, including impact preview (rank-at-risk, CPP/Ads warnings), prepared revert preview, inline Apple Ads keyword popularity, and before/after rows. | read |
 | `publish_price_batch_plan_create` | Prepare a multi-product price batch | Prepare a frozen multi-product price upload batch (`price-batch-plan/1`) from 2 to 10 saved single-product pricing plan revisions belonging to one project and App Store Connect account, using GET only. | write |
 | `publish_price_batch_plan_get` | Read multi-product price batches | Read retained multi-product price batch plans, or one batch plan's ordered SKUs, intermediate-state simulation, combined final ladder review, paginated territory changes and per-SKU attempt receipts. | read |
 
@@ -221,7 +221,7 @@ Pricing: price snapshots, plans and reads. 9 tools.
 
 | Tool | Title | What it does | Grant |
 | --- | --- | --- | --- |
-| `pricing_snapshot_import` | Import a pricing snapshot | Import supplied, dated ASC price-point, equalization and schedule evidence for one explicit account, app and typed product. | write |
+| `pricing_snapshot_import` | Import a pricing snapshot | Import supplied, dated App Store Connect price-point, equalization and schedule evidence for one explicit account, app and typed product. | write |
 | `pricing_plan_save` | Save a price plan | Save an immutable local price-plan revision from one stored snapshot (supplied or captured). | write |
 | `pricing_get` | Read pricing | Read local pricing snapshots, territories, points, directional equalization links, schedules, plan heads or immutable revisions/rows, and stored App Store Connect pricing captures and currency references. | read |
 | `pricing_compare` | Compare price plans | Compare two immutable pricing revisions for the same account, app and typed product. | read |

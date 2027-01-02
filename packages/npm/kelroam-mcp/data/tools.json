@@ -2,7 +2,7 @@
   "source": "https://kelroam.com/agents/#tools",
   "note": "The tool list Kelroam's website publishes, read from the desktop app's tool catalog. Regenerate docs/tools.md with: node scripts/generate-tools-doc.mjs",
   "api_version": "1.6",
-  "catalogue_hash": "9707f02cc5dfb204a5651386ab67913851eab302191e4b89863a0b5e316367c7",
+  "catalogue_hash": "f94cddae4b5c32e76704535d0c1c90bb42416d90081c67d57124ef045f2cbd3b",
   "count": 174,
   "groups": {
     "core": [
@@ -624,14 +624,14 @@
     {
       "name": "publish_binding_get",
       "title": "Read the App Store binding",
-      "summary": "Read the explicit App Store Connect binding and local readiness for one project.",
+      "summary": "Read which App Store Connect app and keys the owner chose for publishing one project (its binding), and whether they are ready on this computer.",
       "grant": "read",
       "group": "publishing"
     },
     {
       "name": "publish_copy_plan_create",
       "title": "Prepare a copy plan",
-      "summary": "Prepare an immutable full-copy plan using GET only, for existing paired locales in an existing Prepare for Submission iOS version.",
+      "summary": "Prepare an immutable full-copy plan using GET only, for languages the listing already has in App Store Connect, on an existing iOS version in Prepare for Submission.",
       "grant": "write",
       "group": "publishing"
     },
@@ -694,7 +694,7 @@
     {
       "name": "pricing_snapshot_import",
       "title": "Import a pricing snapshot",
-      "summary": "Import supplied, dated ASC price-point, equalization and schedule evidence for one explicit account, app and typed product.",
+      "summary": "Import supplied, dated App Store Connect price-point, equalization and schedule evidence for one explicit account, app and typed product.",
       "grant": "write",
       "group": "pricing"
     },
@@ -1163,14 +1163,14 @@
     {
       "name": "publish_cpp_plan_create",
       "title": "Prepare a CPP lifecycle plan",
-      "summary": "Prepare a frozen Unified Outbox plan for the full ASC 4.5.1 Custom Product Pages lifecycle: update name/visible/deepLink/copy, duplicate from customProductPageTemplate, delete a CPP, link/unlink appKeywords with inline Apple Ads popularity, upload/replace/remove App Asset Library media (committed without an MD5 checksum, 200-request cap), or submit/withdraw for App Review.",
+      "summary": "Prepare a frozen plan to change custom product pages in App Store Connect, for the owner's Outbox: update name/visible/deepLink/copy, duplicate from customProductPageTemplate, delete a CPP, link/unlink appKeywords with inline Apple Ads popularity, upload/replace/remove App Asset Library media (committed without an MD5 checksum, 200-request cap), or submit/withdraw for App Review.",
       "grant": "write",
       "group": "publishing"
     },
     {
       "name": "publish_cpp_plan_get",
       "title": "Read CPP lifecycle plans",
-      "summary": "Read queued or completed ASC 4.5.1 Custom Product Page lifecycle plans, including impact preview (rank-at-risk, CPP/Ads warnings), prepared revert preview, inline Apple Ads keyword popularity, and before/after rows.",
+      "summary": "Read queued or completed plans to change custom product pages in App Store Connect, including impact preview (rank-at-risk, CPP/Ads warnings), prepared revert preview, inline Apple Ads keyword popularity, and before/after rows.",
       "grant": "read",
       "group": "publishing"
     },
